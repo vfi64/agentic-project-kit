@@ -11,6 +11,10 @@ GUARDED = {
     ("evidence_commit_paths.py", "commit_paths"),
     ("evidence_finalize_log.py", "finalize_log"),
     ("transfer_repo_actions.py", "_commit_paths_unlocked"),
+    ("terminal_logging.py", "upload_terminal_output"),
+    ("next_turn_evidence.py", "commit_and_push_evidence"),
+    ("transfer_remote_next.py", "_attempt_report_commit_ack_push"),
+    ("transfer_remote_next.py", "_attempt_final_report_projection_commit_push"),
 }
 # One entry per command, including repeated commands in the same function.
 # Fixtures create their own scratch histories; init creates a new project.
@@ -21,10 +25,7 @@ EXISTING = {
     "greenfield_retest.py": ("Seed disposable Greenfield test workspaces.", 2),
     "greenfield_retest_release.py": ("Seed disposable release histories.", 3),
     "greenfield_retest_return.py": ("Seed disposable external-return histories.", 8),
-    # Existing production paths outside KIT-S1, retained for separate review.
-    "next_turn_evidence.py": ("Finalizes evidence prepared and staged by next-turn.", 1),
-    "terminal_logging.py": ("Existing terminal-log uploader.", 1),
-    "transfer_remote_next.py": ("Publishes remote-next report paths and final projection.", 2),
+    # Existing product paths with their own explicit index behavior.
     "work_order_uploader.py": ("Checks that the staged set is exactly the result log.", 1),
     "work_rescue.py": ("Intentionally saves all local changes on a rescue branch.", 1),
 }
