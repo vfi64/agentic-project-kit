@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Fixed: Terminal log upload, both Remote-Next report commits, and Next-Turn evidence refuse foreign staged paths before changing the index or committing.
+
 - Fixed: Transfer commit, evidence commit-paths, evidence finalize-log, and agent stage-and-commit refuse foreign staged paths and leave the index intact.
 
 ## v1.4.1 - 2026-11-21

@@ -5,6 +5,7 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
+from agentic_project_kit.evidence_commit_paths import foreign_staging_error
 from agentic_project_kit.safe_push import safe_push
 
 from agentic_project_kit.next_turn_result import publish_local_evidence, render_summary
@@ -75,16 +76,19 @@ def publish_and_stage_evidence(
     root: Path | str = ".",
 ) -> EvidencePublishPlan:
     root_path = Path(root)
-    result = publish_local_evidence(
-        run_id=run_id,
-        local_terminal_log=local_terminal_log,
-        work_result=work_result,  # type: ignore[arg-type]
-        root=root_path,
-    )
     plan = build_evidence_publish_plan(
         run_id=run_id,
         local_terminal_log=local_terminal_log,
         work_result=work_result,
+        root=root_path,
+    )
+    staging_error = foreign_staging_error(root_path, plan.files_to_stage)
+    if staging_error:
+        raise RuntimeError(staging_error)
+    result = publish_local_evidence(
+        run_id=run_id,
+        local_terminal_log=local_terminal_log,
+        work_result=work_result,  # type: ignore[arg-type]
         root=root_path,
     )
     _run_git(["add", *plan.files_to_stage], root=root_path)
@@ -117,6 +121,10 @@ def commit_and_push_evidence(
     allow_main: bool = False,
 ) -> EvidenceFinalizeResult:
     root_path = Path(root)
+
+    staging_error = foreign_staging_error(root_path, plan.files_to_stage)
+    if staging_error:
+        raise RuntimeError(staging_error)
 
     if not has_staged_changes(root_path):
         return EvidenceFinalizeResult(

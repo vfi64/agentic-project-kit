@@ -113,3 +113,150 @@ def test_index_preflight_supports_unborn_branches_and_nul_delimited_paths(tmp_pa
     assert foreign_staged_paths(tmp_path, ["selected/"]) == ("selected-other/line\nbreak",)
     assert foreign_staged_paths(tmp_path / "selected", ["."]) == ("selected-other/line\nbreak",)
     assert (tmp_path / ".git/index").read_bytes() == before
+
+
+@pytest.mark.parametrize("site", ["terminal", "remote-report", "remote-projection", "next-turn"])
+@pytest.mark.parametrize("case", ["selected", "foreign", "directory", "rename"])
+def test_publication_commit_selection(repo, site, case, monkeypatch, capsys):
+    from agentic_project_kit import next_turn_evidence, terminal_logging, transfer_remote_next
+
+    selected = "docs/reports/terminal/selected.log"
+    foreign = "docs/reports/terminal/earlier.log"
+    write(repo, foreign, "baseline\n")
+    git(repo, "add", "--", foreign)
+    git(repo, "commit", "-qm", "baseline log")
+    if case == "rename":
+        git(repo, "mv", "--", foreign, selected)
+    else:
+        write(repo, selected, "candidate\n")
+    if case == "foreign":
+        write(repo, foreign, "unrelated change\n")
+        git(repo, "add", "--", foreign)
+    if case == "directory" or site == "next-turn":
+        git(repo, "add", "--", selected)
+
+    plan = next_turn_evidence.build_evidence_publish_plan(
+        run_id="selected", local_terminal_log="unused.log", work_result="PASS", root=repo,
+    )
+    extras = []
+    if site == "terminal":
+        terminal_logging.write_latest_pointer(Path(selected))
+        extras.append((repo / terminal_logging._latest_pointer()).relative_to(repo).as_posix())
+    elif site == "remote-report":
+        extras = ["owned.log", "target.txt"]
+        for path in extras:
+            write(repo, path, "order output\n")
+        # The initial report commit explicitly includes these, even if staged already.
+        git(repo, "add", "--", *extras)
+    before = index_snapshot(repo)
+
+    def push(*args, **kwargs):
+        return SimpleNamespace(ok=True, pushed=True, returncode=0, as_json_data=lambda: {})
+
+    if site == "terminal":
+        monkeypatch.setattr(terminal_logging, "safe_push", push)
+        success = terminal_logging.upload_terminal_output() == 0
+        diagnostic = capsys.readouterr().out
+    elif site == "next-turn":
+        try:
+            success = next_turn_evidence.commit_and_push_evidence(plan=plan, root=repo, push=False).committed
+            diagnostic = ""
+        except RuntimeError as error:
+            success, diagnostic = False, str(error)
+    else:
+        monkeypatch.setattr(transfer_remote_next, "_safe_push", push)
+        monkeypatch.setattr(
+            transfer_remote_next, "_refresh_rule_ack",
+            lambda root: transfer_remote_next._command(["git", "rev-parse", "HEAD"], root),
+        )
+        # Only the Remote-Next helpers accept a directory in lieu of a file selection.
+        path = "docs/reports/terminal" if case == "directory" else selected
+        if site == "remote-report":
+            actions = transfer_remote_next._attempt_report_commit_ack_push(
+                repo, branch="feature/test", paths=(path,), products={"owned": (extras[0],), "targets": (extras[1],)},
+            )
+        else:
+            actions = transfer_remote_next._attempt_final_report_projection_commit_push(
+                repo, branch="feature/test", paths=(path,),
+            )
+        success = actions["committed"]
+        diagnostic = str(actions)
+
+    if case in {"foreign", "rename"}:
+        assert not success
+        assert index_snapshot(repo) == before
+        assert foreign in diagnostic
+        assert "unstage them or include them in the selection" in diagnostic
+    else:
+        assert success, diagnostic
+        actual = git(repo, "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD").decode().splitlines()
+        assert actual == sorted([selected, *extras])
+
+
+def test_next_turn_checks_before_staging_or_writing_evidence(repo):
+    from agentic_project_kit import next_turn_evidence
+
+    write(repo, "source.log", "evidence\n")
+    write(repo, "foreign source.txt", "unrelated change\n")
+    git(repo, "add", "--", "foreign source.txt")
+    before = index_snapshot(repo)
+
+    with pytest.raises(RuntimeError, match="unstage them or include them in the selection"):
+        next_turn_evidence.publish_and_stage_evidence(
+            run_id="run", local_terminal_log=str(repo / "source.log"), work_result="PASS", root=repo,
+        )
+
+    assert index_snapshot(repo) == before
+    assert not (repo / "docs/reports/terminal/run.log").exists()
+
+
+@pytest.mark.parametrize("stage", ["report", "final-projection"])
+def test_remote_next_reports_staging_refusal_as_a_block(repo, stage, monkeypatch):
+    from agentic_project_kit import transfer_remote_next as remote
+
+    snapshot = remote._git_snapshot(repo)
+    outcome = remote.TransferRemoteNextRun(
+        branch="feature/test",
+        local_run=remote._blocked_local_run("fixture", (), snapshot),
+        head=snapshot.head,
+        result_status="PASS",
+        returncode=0,
+        next_action="done",
+        report_path="",
+        published_report_path="",
+    )
+    stored = []
+
+    def record_report(root, data):
+        stored.append(data.copy())
+
+    def stage_foreign():
+        write(repo, "foreign source.txt", "foreign\n")
+        git(repo, "add", "--", "foreign source.txt")
+        return index_snapshot(repo)
+
+    if stage == "report":
+        before = stage_foreign()
+    else:
+        before = None
+
+        def stage_between_commits(*args, **kwargs):
+            nonlocal before
+            before = stage_foreign()
+            return {"committed": True, "pushed": True}
+
+        monkeypatch.setattr(remote, "_attempt_report_commit_ack_push", stage_between_commits)
+
+    def unexpected_push(*args, **kwargs):
+        pytest.fail("foreign staging must stop before push preflight")
+
+    monkeypatch.setattr(remote, "_write_report_payloads", record_report)
+    monkeypatch.setattr(remote, "_safe_push", unexpected_push)
+    result = remote._write_remote_next_report(repo, outcome)
+
+    assert result.result_status == "BLOCKED"
+    assert result.returncode == 2
+    assert result.reasons == ("foreign_staged_paths",)
+    assert "foreign source.txt" in result.blocked_message
+    assert stored[-1]["result_status"] == "BLOCKED"
+    assert index_snapshot(repo) == before

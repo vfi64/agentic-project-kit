@@ -1,12 +1,13 @@
 from __future__ import annotations
 
+from agentic_project_kit.evidence_commit_paths import foreign_staging_error
 from agentic_project_kit.git_tag_sync import run_with_tag_sync
 
 from agentic_project_kit.cli_executable import default_agentic_kit
 
 import json
 import subprocess
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +38,7 @@ PUBLISHED_LATEST_LOG = PUBLISHED_REPORT_DIR / "latest-transfer-handoff-report.lo
 COMMAND_RUN_LATEST = Path(LEGACY_DEFAULTS.command_runs_root) / "LATEST_COMMAND_RUN.txt"
 RULE_ACK_PATH = Path(RULE_ACK_CURRENT_PATH)
 EXECUTABLE_TRANSFER_ORDER_KIND = "llm_to_local_transfer_order"
+FOREIGN_STAGING_BLOCKED = "foreign_staged_paths"
 
 
 @dataclass(frozen=True)
@@ -740,6 +742,10 @@ def _attempt_report_commit_ack_push(
         "rule_ack_refreshed_after_commit": False,
         "pushed": False,
     }
+    staging_error = foreign_staging_error(root, (*paths, *products["owned"], *products["targets"]))
+    if staging_error:
+        actions.update(blocked_reason=FOREIGN_STAGING_BLOCKED, blocked_message=staging_error)
+        return actions
     preflight = _safe_push(
         root,
         branch=branch,
@@ -813,6 +819,10 @@ def _attempt_final_report_projection_commit_push(
         "committed": False,
         "pushed": False,
     }
+    staging_error = foreign_staging_error(root, paths)
+    if staging_error:
+        actions.update(blocked_reason=FOREIGN_STAGING_BLOCKED, blocked_message=staging_error)
+        return actions
     preflight = _safe_push(
         root,
         branch=branch,
@@ -903,6 +913,17 @@ def _foreign_changes_after_transfer(root: Path, products: dict[str, tuple[str, .
     return tuple(path for path in _dirty_paths_all(root) if path not in allowed)
 
 
+def _block_report_staging(result: TransferRemoteNextRun, message: str) -> TransferRemoteNextRun:
+    return replace(
+        result,
+        result_status="BLOCKED",
+        returncode=2,
+        reasons=(*result.reasons, FOREIGN_STAGING_BLOCKED),
+        blocked_message=message,
+        next_action="Inspect the staged paths before retrying report publication.",
+    )
+
+
 def _write_remote_next_report(
     root: Path,
     result: TransferRemoteNextRun,
@@ -926,21 +947,15 @@ def _write_remote_next_report(
     _write_report_payloads(root, provisional_data)
     post_report_actions = _attempt_report_commit_ack_push(root, branch=result.branch, paths=paths, products=products)
 
-    final_result = TransferRemoteNextRun(
-        branch=result.branch,
-        local_run=result.local_run,
-        head=result.head,
-        result_status=result.result_status,
-        returncode=result.returncode,
-        next_action=result.next_action,
+    final_result = replace(
+        result,
         report_path=latest_report,
         published_report_path=latest_published_report,
-        reasons=result.reasons,
-        preflight=result.preflight,
-        rule_ack=result.rule_ack,
-        blocked_message=result.blocked_message,
         post_report_actions=post_report_actions,
     )
+    staging_blocked = post_report_actions.get("blocked_reason") == FOREIGN_STAGING_BLOCKED
+    if staging_blocked:
+        final_result = _block_report_staging(final_result, str(post_report_actions["blocked_message"]))
 
     final_data = final_result.as_json_data()
     final_data.update(
@@ -952,6 +967,8 @@ def _write_remote_next_report(
         }
     )
     _write_report_payloads(root, final_data)
+    if staging_blocked:
+        return final_result
     final_projection = _attempt_final_report_projection_commit_push(root, branch=result.branch, paths=paths)
     post_report_actions["final_projection"] = final_projection
     if final_projection.get("commit_head"):
@@ -963,21 +980,11 @@ def _write_remote_next_report(
     elif final_projection.get("pushed") is False:
         post_report_actions["pushed"] = False
 
-    return TransferRemoteNextRun(
-        branch=result.branch,
-        local_run=result.local_run,
-        head=result.head,
-        result_status=result.result_status,
-        returncode=result.returncode,
-        next_action=result.next_action,
-        report_path=latest_report,
-        published_report_path=latest_published_report,
-        reasons=result.reasons,
-        preflight=result.preflight,
-        rule_ack=result.rule_ack,
-        blocked_message=result.blocked_message,
-        post_report_actions=post_report_actions,
-    )
+    if final_projection.get("blocked_reason") == FOREIGN_STAGING_BLOCKED:
+        final_result = _block_report_staging(final_result, str(final_projection["blocked_message"]))
+        final_data.update(final_result.as_json_data())
+        _write_report_payloads(root, final_data)
+    return final_result
 
 
 def _blocked_result(root: Path, exc: Exception, *, branch: str | None = None) -> TransferRemoteNextRun:

@@ -15,6 +15,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from agentic_project_kit.evidence_commit_paths import foreign_staging_error
 from agentic_project_kit.safe_push import safe_push
 from agentic_project_kit.workspace import LEGACY_DEFAULTS, load_workspace
 
@@ -189,6 +190,13 @@ def upload_terminal_output(required_branch: str = "", allow_main: bool = False) 
     print(message)
     if outcome != "PASS_LOG_READY":
         return 1
+    latest = read_latest_pointer()
+    assert latest is not None
+    paths = [latest.as_posix(), _latest_pointer().as_posix()]
+    staging_error = foreign_staging_error(Path("."), paths)
+    if staging_error:
+        print(staging_error)
+        return 1
     dirty = git_dirty_paths()
     forbidden = [p for p in dirty if not _is_allowed_terminal_artifact(p)]
     if forbidden:
@@ -207,9 +215,7 @@ def upload_terminal_output(required_branch: str = "", allow_main: bool = False) 
         for reason in push_preflight.reasons:
             print(reason)
         return push_preflight.returncode
-    latest = read_latest_pointer()
-    assert latest is not None
-    subprocess.run(["git", "add", latest.as_posix(), _latest_pointer().as_posix()], check=True)
+    subprocess.run(["git", "add", *paths], check=True)
     diff = subprocess.run(["git", "diff", "--cached", "--quiet"], check=False)
     if diff.returncode == 0:
         print("PASS_ALREADY_UPLOADED")
