@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 from pathlib import Path
 import subprocess
 
@@ -18,6 +19,38 @@ class EvidenceCommitPathsResult:
     findings: tuple[str, ...]
 
 
+def _is_selected(path: str, selection: tuple[str, ...]) -> bool:
+    return any(item == "." or path == item or path.startswith(item + "/") for item in selection)
+
+
+def foreign_staged_paths(root: Path, paths: list[str] | tuple[str, ...]) -> tuple[str, ...]:
+    """Read the index without refreshing it. Without HEAD, Git diffs the empty tree."""
+    def git_bytes(directory: Path, *args: str) -> bytes:
+        result = subprocess.run(["git", *args], cwd=directory, capture_output=True, check=False)
+        if result.returncode != 0:
+            raise OSError(os.fsdecode(result.stderr).strip() or f"git {args[0]} failed")
+        return result.stdout
+
+    top = Path(os.fsdecode(git_bytes(root, "rev-parse", "--show-toplevel").removesuffix(b"\n")))
+    selection = tuple(os.path.relpath(root / path, top) for path in paths)
+    staged = git_bytes(top, "diff", "--cached", "--name-only", "--no-renames", "-z")
+    return tuple(
+        path for path in os.fsdecode(staged).split("\0") if path and not _is_selected(path, selection)
+    )
+
+
+def foreign_staging_error(root: Path, paths: list[str] | tuple[str, ...]) -> str:
+    try:
+        foreign = foreign_staged_paths(root, paths)
+    except OSError as error:
+        return f"Cannot inspect staged paths: {error}"
+    if not foreign:
+        return ""
+    return "Foreign staged paths: " + ", ".join(repr(path) for path in foreign) + (
+        "; unstage them or include them in the selection"
+    )
+
+
 def _run_git(root: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
     return subprocess.run(["git", *args], cwd=root, text=True, capture_output=True, check=False)
 
@@ -30,14 +63,10 @@ def _git_stdout(root: Path, args: list[str]) -> str:
 
 
 def _status_lines(root: Path) -> tuple[str, ...]:
-    result = _run_git(root, ["status", "--short", "--untracked-files=all"])
+    result = _run_git(root, ["status", "--short", "--untracked-files=all", "--no-renames", "-z"])
     if result.returncode != 0:
         return ()
-    return tuple(line for line in result.stdout.splitlines() if line.strip())
-
-
-def _path_is_dirty(status_line: str, rel_path: str) -> bool:
-    return status_line.strip().endswith(rel_path)
+    return tuple(line for line in result.stdout.split("\0") if line)
 
 
 def commit_paths(
@@ -76,6 +105,11 @@ def commit_paths(
     if branch == "main" and not allow_main:
         raise ValueError("evidence commit-paths refuses to commit on main without --allow-main")
     head_before = _git_stdout(root_path, ["rev-parse", "HEAD"]) or "UNKNOWN"
+    staging_error = foreign_staging_error(root_path, normalized_paths)
+    if staging_error:
+        return EvidenceCommitPathsResult(
+            False, branch, head_before, "", normalized_paths, log_path, (staging_error,),
+        )
     status_before = _status_lines(root_path)
 
     if push:
@@ -96,10 +130,8 @@ def commit_paths(
                 tuple(["push preflight blocked evidence commit", *push_preflight.reasons]),
             )
 
-    unexpected = [
-        line for line in status_before
-        if not any(_path_is_dirty(line, rel) for rel in normalized_paths)
-    ]
+    selection = tuple(os.path.normpath(path) for path in normalized_paths)
+    unexpected = [line for line in status_before if not _is_selected(line[3:], selection)]
     if unexpected:
         return EvidenceCommitPathsResult(
             False,
@@ -111,10 +143,10 @@ def commit_paths(
             tuple(["unexpected dirty paths before commit", *unexpected]),
         )
 
-    deletion_lines = {line[3:] for line in status_before if line.startswith(" D ") or line.startswith("D  ")}
+    deletion_lines = {line[3:] for line in status_before if "D" in line[:2]}
     missing = [
         rel for rel in normalized_paths
-        if not (root_path / rel).exists() and rel not in deletion_lines
+        if not (root_path / rel).exists() and not any(_is_selected(path, (os.path.normpath(rel),)) for path in deletion_lines)
     ]
     if missing:
         return EvidenceCommitPathsResult(

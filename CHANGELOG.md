@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Fixed: Transfer commit, evidence commit-paths, evidence finalize-log, and agent stage-and-commit refuse foreign staged paths and leave the index intact.
+
 ## v1.4.1 - 2026-11-21
 
 - Fixed: Evidence page tests accept a release branch without archived release evidence, and a failed release PR check reports its name and link instead of suggesting another release-run attempt.
