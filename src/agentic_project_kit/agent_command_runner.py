@@ -14,6 +14,7 @@ It is intentionally conservative:
 
 from __future__ import annotations
 
+from agentic_project_kit.evidence_commit_paths import foreign_staging_error
 from agentic_project_kit.git_tag_sync import run_with_tag_sync
 
 import dataclasses
@@ -319,6 +320,10 @@ def stage_commit_push(paths: list[Path], message: str, *, required_branch: str =
             print(reason)
         return push_preflight.returncode
     add_paths = [path for path in paths if path.exists() or _git_path_is_tracked(path)]
+    staging_error = foreign_staging_error(Path("."), [path.as_posix() for path in add_paths])
+    if staging_error:
+        print(staging_error)
+        return 1
     if add_paths:
         subprocess.run(["git", "add", *[path.as_posix() for path in add_paths]], check=True)
     subprocess.run(["git", "commit", "-m", message], check=True)

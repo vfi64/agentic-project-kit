@@ -5,6 +5,7 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
+from agentic_project_kit.evidence_commit_paths import foreign_staging_error
 from agentic_project_kit.evidence_inspector import EvidenceInspection
 from agentic_project_kit.evidence_inspector import classify_log
 from agentic_project_kit.evidence_inspector import inspect_evidence
@@ -138,6 +139,12 @@ def finalize_log(
             )
         )
         return FinalizeLogResult(False, run_log_path, remote_log_path, False, "", summary_inspection, summary, tuple(findings))
+
+    staging_error = foreign_staging_error(root_path, [remote_log_path.as_posix()])
+    if staging_error:
+        return FinalizeLogResult(
+            False, run_log_path, remote_log_path, False, "", summary_inspection, summary, (staging_error,),
+        )
 
     destination = root_path / remote_log_path
     destination.parent.mkdir(parents=True, exist_ok=True)

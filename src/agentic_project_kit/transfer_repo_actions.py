@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from agentic_project_kit.evidence_commit_paths import foreign_staging_error
 from agentic_project_kit.git_tag_sync import run_with_tag_sync
 
 import json
@@ -1236,6 +1237,12 @@ def _commit_paths_unlocked(
             completed,
             "Inspect transfer operation monitor branch mismatch before committing.",
         )
+
+    staging_error = foreign_staging_error(Path("."), paths)
+    if staging_error:
+        command = ["git", "diff", "--cached", "--name-only", "--no-renames", "-z"]
+        completed = subprocess.CompletedProcess(command, 2, "", staging_error + "\n")
+        return _result("commit", command, completed, "Inspect staged paths before committing.")
 
     add_command = ["git", "add", *paths]
     rerun = shlex.join(["agentic-kit", "transfer", "commit", "--message", message,
