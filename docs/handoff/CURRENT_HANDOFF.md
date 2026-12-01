@@ -1,8 +1,8 @@
 <!-- agentic:generated operational-handoff-state begin -->
 ## Current Operational Handoff State
 
-Current verified main/admin HEAD is `2d9a5c1f38bbc662aa074b8a2a8e61093bf8e979` (`2d9a5c1f`), after `Refuse foreign staged paths in evidence publications (#2856)`.
-Last substantive work state is `2d9a5c1f38bbc662aa074b8a2a8e61093bf8e979` (`2d9a5c1f`), after `Refuse foreign staged paths in evidence publications (#2856)`.
+Current verified main/admin HEAD is `975f1b1e12e60a2ae8b872af091e9d87d82ec1a4` (`975f1b1e`), after `Resolve symlinked roots before checking staged paths (#2858)`.
+Last substantive work state is `975f1b1e12e60a2ae8b872af091e9d87d82ec1a4` (`975f1b1e`), after `Resolve symlinked roots before checking staged paths (#2858)`.
 
 PR #1257 hardened admin-refresh-pr and pr-complete recovery.
 PR #1255 added generated operational handoff block replacement.
