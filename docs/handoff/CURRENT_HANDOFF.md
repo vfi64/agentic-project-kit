@@ -1,8 +1,8 @@
 <!-- agentic:generated operational-handoff-state begin -->
 ## Current Operational Handoff State
 
-Current verified main/admin HEAD is `6cd5e0cfcfaa10f0b127c569e9e91e4e276885aa` (`6cd5e0cf`), after `Refuse foreign staged paths in Kit commits (#2854)`.
-Last substantive work state is `6cd5e0cfcfaa10f0b127c569e9e91e4e276885aa` (`6cd5e0cf`), after `Refuse foreign staged paths in Kit commits (#2854)`.
+Current verified main/admin HEAD is `2d9a5c1f38bbc662aa074b8a2a8e61093bf8e979` (`2d9a5c1f`), after `Refuse foreign staged paths in evidence publications (#2856)`.
+Last substantive work state is `2d9a5c1f38bbc662aa074b8a2a8e61093bf8e979` (`2d9a5c1f`), after `Refuse foreign staged paths in evidence publications (#2856)`.
 
 PR #1257 hardened admin-refresh-pr and pr-complete recovery.
 PR #1255 added generated operational handoff block replacement.

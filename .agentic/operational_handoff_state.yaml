@@ -1,12 +1,12 @@
 schema_version: 1
 current_head:
-  full: 6cd5e0cfcfaa10f0b127c569e9e91e4e276885aa
-  short: 6cd5e0cf
-  subject: Refuse foreign staged paths in Kit commits (#2854)
+  full: 2d9a5c1f38bbc662aa074b8a2a8e61093bf8e979
+  short: 2d9a5c1f
+  subject: Refuse foreign staged paths in evidence publications (#2856)
 last_substantive_work_state:
-  full: 6cd5e0cfcfaa10f0b127c569e9e91e4e276885aa
-  short: 6cd5e0cf
-  subject: Refuse foreign staged paths in Kit commits (#2854)
+  full: 2d9a5c1f38bbc662aa074b8a2a8e61093bf8e979
+  short: 2d9a5c1f
+  subject: Refuse foreign staged paths in evidence publications (#2856)
 administrative_context:
   - "PR #1257 hardened admin-refresh-pr and pr-complete recovery."
   - "PR #1255 added generated operational handoff block replacement."
