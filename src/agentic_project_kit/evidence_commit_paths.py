@@ -31,6 +31,7 @@ def foreign_staged_paths(root: Path, paths: list[str] | tuple[str, ...]) -> tupl
             raise OSError(os.fsdecode(result.stderr).strip() or f"git {args[0]} failed")
         return result.stdout
 
+    root = root.resolve()
     top = Path(os.fsdecode(git_bytes(root, "rev-parse", "--show-toplevel").removesuffix(b"\n")))
     selection = tuple(os.path.relpath(root / path, top) for path in paths)
     staged = git_bytes(top, "diff", "--cached", "--name-only", "--no-renames", "-z")

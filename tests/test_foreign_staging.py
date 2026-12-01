@@ -115,6 +115,21 @@ def test_index_preflight_supports_unborn_branches_and_nul_delimited_paths(tmp_pa
     assert (tmp_path / ".git/index").read_bytes() == before
 
 
+def test_index_selection_from_symlinked_root(tmp_path):
+    root = tmp_path / "real"
+    root.mkdir()
+    alias = tmp_path / "linked"
+    alias.symlink_to(root, target_is_directory=True)
+    git(root, "init", "-q")
+    write(root, "selected.txt", "selected\n")
+    write(root, "foreign.txt", "foreign\n")
+    git(root, "add", "--", "selected.txt", "foreign.txt")
+    before = (root / ".git/index").read_bytes()
+
+    assert foreign_staged_paths(alias, ["selected.txt"]) == ("foreign.txt",)
+    assert (root / ".git/index").read_bytes() == before
+
+
 @pytest.mark.parametrize("site", ["terminal", "remote-report", "remote-projection", "next-turn"])
 @pytest.mark.parametrize("case", ["selected", "foreign", "directory", "rename"])
 def test_publication_commit_selection(repo, site, case, monkeypatch, capsys):
