@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Fixed: Staging checks resolve symlinked repository roots before comparing selected paths with the Git index.
+
 - Fixed: Terminal log upload, both Remote-Next report commits, and Next-Turn evidence refuse foreign staged paths before changing the index or committing.
 
 - Fixed: Transfer commit, evidence commit-paths, evidence finalize-log, and agent stage-and-commit refuse foreign staged paths and leave the index intact.
