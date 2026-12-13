@@ -468,9 +468,9 @@ Wenn der Bootstrap grün ist:
   "repo": {
     "branch": "codex/fotosort-result-status",
     "full_name": "vfi64/agentic-project-kit",
-    "head": "034bda9ad999404a212c05a4bfd54f920cf84ead",
+    "head": "bea992672e643b5f881c5541d4d3c604cecf3afe",
     "head_matches_origin_main": false,
-    "head_short": "034bda9a",
+    "head_short": "bea99267",
     "local_path": "cd /path/to/",
     "origin_main": "e6e203f27d884c434c22b23311d0cc877110fbd7",
     "origin_main_short": "e6e203f2",
