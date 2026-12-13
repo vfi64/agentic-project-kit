@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Fixed: PR branch-diff evidence treats Git's normal exit code 1 as a successful comparison with changes; invalid refs and other comparison errors remain blocking (KIT-FS-04).
+
 - Fixed: Staging checks resolve symlinked repository roots before comparing selected paths with the Git index.
 
 - Fixed: Terminal log upload, both Remote-Next report commits, and Next-Turn evidence refuse foreign staged paths before changing the index or committing.
