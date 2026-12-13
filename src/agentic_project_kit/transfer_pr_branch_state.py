@@ -76,7 +76,10 @@ def detect_branch_no_content_diff(
         return BranchDiffStatus(base=base, head=head, base_ref=base_ref, no_content_diff=False, blockers=tuple(blockers), steps=tuple(steps))
 
     diff = run(["git", "diff", "--quiet", base_ref, head], cwd=root_path)
-    steps.append(_step("git-diff-base-head", diff))
+    diff_step = _step("git-diff-base-head", diff)
+    # git diff --quiet uses 1 for a successful comparison that found changes.
+    diff_step["ok"] = diff.returncode in (0, 1)
+    steps.append(diff_step)
     if diff.returncode == 0:
         merged_pr = _latest_merged_pr_for_branch(root_path, base=base, head=head, run=run, steps=steps)
         return BranchDiffStatus(base=base, head=head, base_ref=base_ref, no_content_diff=True, merged_pr=merged_pr, steps=tuple(steps))

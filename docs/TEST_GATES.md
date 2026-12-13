@@ -1,5 +1,12 @@
 # Test Gates
 
+### FotoSort branch-diff diagnostics
+
+`tests/test_transfer_pr_branch_state.py` uses real Git repositories to distinguish
+no diff (0), content diff (1), and an invalid ref (128). A content diff is a
+successful comparison; its raw exit code is retained. Other failed steps keep
+their failure semantics, and genuine diff errors remain blocking (KIT-FS-04).
+
 The public Use walkthrough is exercised against a fresh generated project and a
 local bare remote in `tests/test_site_usage.py`. The fixture uses simulated
 GitHub and passing CI, checks the merged file on the bare remote and validates
