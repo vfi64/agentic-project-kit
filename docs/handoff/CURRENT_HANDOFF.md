@@ -1,8 +1,8 @@
 <!-- agentic:generated operational-handoff-state begin -->
 ## Current Operational Handoff State
 
-Current verified main/admin HEAD is `975f1b1e12e60a2ae8b872af091e9d87d82ec1a4` (`975f1b1e`), after `Resolve symlinked roots before checking staged paths (#2858)`.
-Last substantive work state is `975f1b1e12e60a2ae8b872af091e9d87d82ec1a4` (`975f1b1e`), after `Resolve symlinked roots before checking staged paths (#2858)`.
+Current verified main/admin HEAD is `ce32381c12cc6b61614812195bad84c9c4645570` (`ce32381c`), after `Interpret Git diff status correctly in PR evidence (#2860)`.
+Last substantive work state is `ce32381c12cc6b61614812195bad84c9c4645570` (`ce32381c`), after `Interpret Git diff status correctly in PR evidence (#2860)`.
 
 PR #1257 hardened admin-refresh-pr and pr-complete recovery.
 PR #1255 added generated operational handoff block replacement.

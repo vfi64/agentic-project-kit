@@ -1,12 +1,12 @@
 schema_version: 1
 current_head:
-  full: 975f1b1e12e60a2ae8b872af091e9d87d82ec1a4
-  short: 975f1b1e
-  subject: Resolve symlinked roots before checking staged paths (#2858)
+  full: ce32381c12cc6b61614812195bad84c9c4645570
+  short: ce32381c
+  subject: Interpret Git diff status correctly in PR evidence (#2860)
 last_substantive_work_state:
-  full: 975f1b1e12e60a2ae8b872af091e9d87d82ec1a4
-  short: 975f1b1e
-  subject: Resolve symlinked roots before checking staged paths (#2858)
+  full: ce32381c12cc6b61614812195bad84c9c4645570
+  short: ce32381c
+  subject: Interpret Git diff status correctly in PR evidence (#2860)
 administrative_context:
   - "PR #1257 hardened admin-refresh-pr and pr-complete recovery."
   - "PR #1255 added generated operational handoff block replacement."
