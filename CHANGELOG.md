@@ -1,13 +1,12 @@
 ## Unreleased
 
+## v1.4.2 - 2026-12-22
+
+- Zenodo DOI verification pending for v1.4.2.
 - Fixed: External release preflight recognizes valid Kit commands from its installed manifest when no workspace reference is projected, and distinguishes manifest failures from unknown commands (KIT-GF-121).
-
 - Fixed: PR branch-diff evidence treats Git's normal exit code 1 as a successful comparison with changes; invalid refs and other comparison errors remain blocking (KIT-FS-04).
-
 - Fixed: Staging checks resolve symlinked repository roots before comparing selected paths with the Git index.
-
 - Fixed: Terminal log upload, both Remote-Next report commits, and Next-Turn evidence refuse foreign staged paths before changing the index or committing.
-
 - Fixed: Transfer commit, evidence commit-paths, evidence finalize-log, and agent stage-and-commit refuse foreign staged paths and leave the index intact.
 
 ## v1.4.1 - 2026-11-21

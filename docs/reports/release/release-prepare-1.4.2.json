@@ -1,0 +1,250 @@
+{
+  "authorized_route": "agentic-kit release-prep",
+  "base_ref": "origin/main",
+  "changed_paths_against_base": [
+    ".agentic/dpa/acceptance/current_handoff_operational_state.json",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "README.md",
+    "docs/STATUS.md",
+    "docs/architecture/evidence/dpa/assessment/dp1-assessment-readiness-20260728.json",
+    "docs/handoff/CLOSEOUT_BEFORE_CHAT_SWITCH_PROMPT.md",
+    "docs/handoff/CURRENT_HANDOFF.md",
+    "docs/handoff/NEXT_CHAT_BOOTSTRAP.md",
+    "docs/handoff/START_NEW_CHAT_PROMPT.md",
+    "docs/reference/AGENTIC_KIT_COMMANDS.md",
+    "docs/reference/agentic-kit-commands.json",
+    "docs/reports/handoff-packages/latest/execution_contract.json",
+    "docs/reports/handoff-packages/latest/source_manifest.json",
+    "docs/reports/handoff-packages/latest/successor_context.yaml",
+    "docs/reports/handoff-packages/latest/successor_prompt.md",
+    "docs/reports/handoff-packages/latest/validation_report.json",
+    "docs/reports/task_selection_design_20261026/README.md",
+    "docs/site/claims/claims.json",
+    "docs/site/claims/index.html",
+    "docs/site/commands/commands.json",
+    "docs/site/commands/detail-check.html",
+    "docs/site/commands/detail-doctor.html",
+    "docs/site/commands/detail-init.html",
+    "docs/site/commands/detail-kit-update.html",
+    "docs/site/commands/detail-release-run.html",
+    "docs/site/commands/detail-transfer-chat-switch-complete.html",
+    "docs/site/commands/detail-transfer-pr-closeout-complete.html",
+    "docs/site/commands/detail-transfer-pr-complete.html",
+    "docs/site/commands/detail-work-finish.html",
+    "docs/site/commands/detail-work-start.html",
+    "docs/site/commands/detail-workspace-adopt.html",
+    "docs/site/commands/detail-workspace-init.html",
+    "docs/site/commands/details.json",
+    "docs/site/commands/diagnostics.html",
+    "docs/site/commands/guided.html",
+    "docs/site/commands/index.html",
+    "docs/site/commands/tasks.json",
+    "docs/site/evidence/index.html",
+    "docs/site/history/history.json",
+    "docs/site/history/index.html",
+    "docs/site/index.html",
+    "docs/site/quickstart/index.html",
+    "docs/site/quickstart/quickstart.json",
+    "docs/site/site.json",
+    "docs/site/static/init-files.svg",
+    "docs/site/understand/evidence.json",
+    "docs/site/understand/index.html",
+    "docs/site/understand/workflow-figures.json",
+    "docs/site/workflows/index.html",
+    "pyproject.toml",
+    "src/agentic_project_kit/__init__.py",
+    "src/agentic_project_kit/reference/agentic-kit-commands.json"
+  ],
+  "date": "2026-12-22",
+  "explicit_summary_lines": [],
+  "from_tag": "v1.4.1",
+  "kind": "release_prepare_evidence",
+  "release_metadata_anchor_paths": [
+    "CHANGELOG.md",
+    "CITATION.cff",
+    "README.md",
+    "docs/STATUS.md",
+    "docs/handoff/CURRENT_HANDOFF.md",
+    "pyproject.toml",
+    "src/agentic_project_kit/__init__.py"
+  ],
+  "schema_version": 1,
+  "steps": [
+    {
+      "allowed_returncodes": [
+        0
+      ],
+      "argv": [
+        "kit-ci-pin-guard"
+      ],
+      "name": "kit-ci-pin-guard",
+      "ok": true,
+      "returncode": 0,
+      "stderr_last_line": "",
+      "stderr_length": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_last_line": "{\"next_action\": null, \"reasons\": [], \"result_status\": \"PASS\", \"unreadable_files\": [], \"versions\": {\"highest_pin\": null, \"installed\": \"1.4.1\", \"pins\": []}}",
+      "stdout_length": 154,
+      "stdout_sha256": "2befad4c1e41b7d4d2a507becdc358d14752f7465ec2408036c567bcec9cc74a"
+    },
+    {
+      "allowed_returncodes": [
+        0
+      ],
+      "argv": [
+        "/Users/hof/.codex/worktrees/6c8f/agentic-project-kit/.venv/bin/agentic-kit",
+        "release-notes-generate",
+        "--version",
+        "1.4.2",
+        "--from-tag",
+        "v1.4.1",
+        "--to-ref",
+        "main",
+        "--include-github-metadata",
+        "--summary-lines-json",
+        "tmp/release-142-summary-lines.json",
+        "--json"
+      ],
+      "name": "release-notes-generate",
+      "ok": true,
+      "returncode": 0,
+      "stderr_last_line": "",
+      "stderr_length": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_last_line": "}",
+      "stdout_length": 32753,
+      "stdout_sha256": "273bc69db4349e0c56159fa604410e3659938b51061ebe6491a95c59933073c0"
+    },
+    {
+      "allowed_returncodes": [
+        0
+      ],
+      "argv": [
+        "/Users/hof/.codex/worktrees/6c8f/agentic-project-kit/.venv/bin/agentic-kit",
+        "release-prep",
+        "--version",
+        "1.4.2",
+        "--date",
+        "2026-12-22",
+        "--summary-lines-from",
+        "tmp/release-142-summary-lines.json",
+        "--json"
+      ],
+      "name": "release-prep",
+      "ok": true,
+      "returncode": 0,
+      "stderr_last_line": "",
+      "stderr_length": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_last_line": "}",
+      "stdout_length": 579,
+      "stdout_sha256": "a6d704cd8c44ff90e1bafd50fc6099034ef328552d1e819abb92b718eb0ba275"
+    },
+    {
+      "allowed_returncodes": [
+        0
+      ],
+      "argv": [
+        "/Users/hof/.codex/worktrees/6c8f/agentic-project-kit/.venv/bin/agentic-kit",
+        "commands",
+        "sync-entrypoints",
+        "--execute",
+        "--json"
+      ],
+      "name": "commands-sync-entrypoints",
+      "ok": true,
+      "returncode": 0,
+      "stderr_last_line": "",
+      "stderr_length": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_last_line": "}",
+      "stdout_length": 507,
+      "stdout_sha256": "b160cf8530a0d877d8432166098bd52dd1964a43a74a02cf5b3d673c291e9ad8"
+    },
+    {
+      "allowed_returncodes": [
+        0
+      ],
+      "argv": [
+        "/Users/hof/.codex/worktrees/6c8f/agentic-project-kit/.venv/bin/python",
+        "scripts/task_selection_design_check.py",
+        "--out",
+        "docs/reports/task_selection_design_20261026/README.md"
+      ],
+      "name": "task-selection-review-refresh",
+      "ok": true,
+      "returncode": 0,
+      "stderr_last_line": "",
+      "stderr_length": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_last_line": "{\"result_status\": \"PASS\", \"scope\": \"proposal structure only\", \"routes\": 11, \"runtime_enabled\": false}",
+      "stdout_length": 102,
+      "stdout_sha256": "53416fd4e80adf3a813ac4b576c481977745c461080b56f20947a8efb172c713"
+    },
+    {
+      "allowed_returncodes": [
+        0
+      ],
+      "argv": [
+        "agentic-kit",
+        "release",
+        "prepare",
+        "--internal-dpa-readiness-ack-refresh"
+      ],
+      "name": "dpa-readiness-ack-refresh",
+      "ok": true,
+      "returncode": 0,
+      "stderr_last_line": "",
+      "stderr_length": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_last_line": "}",
+      "stdout_length": 260,
+      "stdout_sha256": "8fae4edf841478225bbf6cac3a9848c075094f4ec2759176b28ff0bd2e2898b6"
+    },
+    {
+      "allowed_returncodes": [
+        0
+      ],
+      "argv": [
+        "/Users/hof/.codex/worktrees/6c8f/agentic-project-kit/.venv/bin/agentic-kit",
+        "transfer",
+        "chat-switch-complete",
+        "--json"
+      ],
+      "name": "successor-handoff-refresh",
+      "ok": true,
+      "returncode": 0,
+      "stderr_last_line": "",
+      "stderr_length": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_last_line": "}",
+      "stdout_length": 10576,
+      "stdout_sha256": "ed9a238b562293f7459ade51726e92c45345979d637f1f0dffcfa7184eb4a837"
+    },
+    {
+      "allowed_returncodes": [
+        0
+      ],
+      "argv": [
+        "/Users/hof/.codex/worktrees/6c8f/agentic-project-kit/.venv/bin/python",
+        "site/scripts/build.py",
+        "--docs-pages-fallback",
+        "--json"
+      ],
+      "name": "docs-pages-fallback-refresh",
+      "ok": true,
+      "returncode": 0,
+      "stderr_last_line": "",
+      "stderr_length": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_last_line": "}",
+      "stdout_length": 8062,
+      "stdout_sha256": "6c014a8b671fdbecc250d88f06f725443052031e1c432eb09ac61f90ccbc7e5f"
+    }
+  ],
+  "summary_lines_path": "tmp/release-142-summary-lines.json",
+  "to_ref": "main",
+  "version": "1.4.2"
+}

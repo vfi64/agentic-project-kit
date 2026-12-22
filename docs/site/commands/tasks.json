@@ -24,7 +24,7 @@
     ],
     "worktree_clean": "boolean"
   },
-  "manifest_sha": "6e810d7d8fe3",
+  "manifest_sha": "d7b0524c4bde",
   "routes": [
     {
       "command": "agentic-kit check",

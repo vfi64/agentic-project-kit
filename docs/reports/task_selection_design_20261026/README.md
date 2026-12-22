@@ -4,7 +4,7 @@
 **Proposed and inactive. Owner review required.**
 No runtime reads this fixture; no MATCH grants execution or selects an argv.
 
-Reviewed base: `94ee01063ea6e92bd6552b2e22fb1d57a8300e56`; current manifest `6e810d7d8fe3`.
+Reviewed base: `94ee01063ea6e92bd6552b2e22fb1d57a8300e56`; current manifest `d7b0524c4bde`.
 
 | Intent | Existing command | Phase | Known-state conditions | Inputs | Manifest safety |
 |---|---|---|---|---|---|
