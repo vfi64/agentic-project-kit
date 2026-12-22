@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T21:50:07.903148+00:00",
+  "generated_at_utc": "2026-12-22T21:51:06.463924+00:00",
   "generated_by": "agentic-kit transfer chat-switch-complete",
   "handoff_validity": {
     "canonical_bootstrap": "docs/handoff/NEXT_CHAT_BOOTSTRAP.md",
@@ -59,13 +59,13 @@
   "repo": {
     "branch": "codex/release-1.4.2",
     "full_name": "vfi64/agentic-project-kit",
-    "head": "6aaddef904e601485b3ee50fcec0d2f8208e0201",
-    "head_matches_origin_main": true,
-    "head_short": "6aaddef9",
+    "head": "10754afafd91454739a0c0f63f268d618dd56a2c",
+    "head_matches_origin_main": false,
+    "head_short": "10754afa",
     "local_path": "cd /path/to/",
     "origin_main": "6aaddef904e601485b3ee50fcec0d2f8208e0201",
     "origin_main_short": "6aaddef9",
-    "worktree_clean": false
+    "worktree_clean": true
   },
   "schema_version": 1,
   "short_term_memory": {
