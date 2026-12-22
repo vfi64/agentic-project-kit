@@ -6,9 +6,9 @@ Do not start from chat memory. Read the Successor Handoff Package first.
 ## Current verified repository state
 
 - Repo: `vfi64/agentic-project-kit`
-- HEAD: `93b824655cce4066ebc19d2afed1c256cd21c342` (`93b82465`)
-- Handoff freshness marker: `93b82465`
-- Branch at generation: `docs/post-pr2862-handoff-refresh`
+- HEAD: `6aaddef904e601485b3ee50fcec0d2f8208e0201` (`6aaddef9`)
+- Handoff freshness marker: `6aaddef9`
+- Branch at generation: `codex/release-1.4.2`
 - Worktree clean at generation: `False`
 
 ## Successor handoff package
@@ -109,7 +109,7 @@ Source: `docs/planning/PROJECT_DIRECTION.yaml` or external workspace state.
 ### RESULT: PASS ###
 
 Command manifest entrypoint:
-- MANDATORY FIRST READ: docs/reference/agentic-kit-commands.json (manifest_sha: 6e810d7d8fe3). Every reply containing commands MUST start with: COMMAND_MANIFEST_ACK 6e810d7d8fe3. Consult `agentic-kit command-for` before proposing commands and choose the most specific available Kit workflow command.
+- MANDATORY FIRST READ: docs/reference/agentic-kit-commands.json (manifest_sha: d7b0524c4bde). Every reply containing commands MUST start with: COMMAND_MANIFEST_ACK d7b0524c4bde. Consult `agentic-kit command-for` before proposing commands and choose the most specific available Kit workflow command.
 - Before proposing ANY command run/consult `agentic-kit command-for` and choose the most specific available Kit workflow command.
 - raw git/gh commands with a mapped wrapper are rejected by instruction lint.
 
@@ -119,5 +119,5 @@ Command reference contract:
 - `must_not_reconstruct_commands_from_memory: true`.
 - Treat `source_hashes` as freshness evidence.
 source_hashes:
-- docs/reference/AGENTIC_KIT_COMMANDS.md: 95911031ace8b57523eeec0fcf6d588db769b1a9b8f831f480dd59f3c0469732
-- docs/reference/agentic-kit-commands.json: 0fc0b3e5ff7a52eec69f1225bb0c2a1a99f7bca86046ace3239af670065448da
+- docs/reference/AGENTIC_KIT_COMMANDS.md: 7d9b9ade560328938bd9e57cf5af75f45cb0c457be49bae4abf88cc471a28f86
+- docs/reference/agentic-kit-commands.json: dea5f06ce58e3a18f99d7dcf195c6bd29038a82c881ab80cb97c54b0b71b4831
