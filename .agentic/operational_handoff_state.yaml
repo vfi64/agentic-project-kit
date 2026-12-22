@@ -1,12 +1,12 @@
 schema_version: 1
 current_head:
-  full: ecba7818ab6594983fbf66724298b0d3a010bdaa
-  short: ecba7818
-  subject: Release 1.4.2 (#2864)
+  full: b400b4ca20bf29020a5ca650248643549e5e4aa9
+  short: b400b4ca
+  subject: Record DOI for release 1.4.2 (#2866)
 last_substantive_work_state:
-  full: ecba7818ab6594983fbf66724298b0d3a010bdaa
-  short: ecba7818
-  subject: Release 1.4.2 (#2864)
+  full: b400b4ca20bf29020a5ca650248643549e5e4aa9
+  short: b400b4ca
+  subject: Record DOI for release 1.4.2 (#2866)
 administrative_context:
   - "PR #1257 hardened admin-refresh-pr and pr-complete recovery."
   - "PR #1255 added generated operational handoff block replacement."
