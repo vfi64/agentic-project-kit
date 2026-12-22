@@ -9152,6 +9152,75 @@
           ]
         }
       }
+    },
+    {
+      "id": "KIT-GF-121",
+      "title": "External release A2 treats valid commands as invalid when the workspace has no projected command reference",
+      "kit_state": "OPEN",
+      "fixed_in": "",
+      "prs": [],
+      "report": "docs/reports/greenfield/KIT-GF-121-external-release-command-reference.md",
+      "external_retest": {
+        "workspace_kind": "external_manifest",
+        "preconditions": [
+          "Disposable generic workspace with no local command reference and an installed Kit manifest."
+        ],
+        "commands": [
+          "agentic-kit transfer command-composition-check --command 'agentic-kit release-prep' --json",
+          "agentic-kit transfer command-reference-check --json"
+        ],
+        "bindings": {},
+        "expected": [
+          "Both the composition check and the reference check pass using the installed manifest."
+        ],
+        "expected_result_fields": {
+          "result_status": "PASS"
+        },
+        "verification": "Native regression and isolated installed-wheel journey. Consumer retest remains independent of the Kit finding state.",
+        "machine": {
+          "fixture": "git_repository",
+          "covers": "An external workspace with no reference projection verifies its installed manifest and accepts a valid release command.",
+          "steps": [
+            {
+              "write": {
+                "path": ".agentic/config.yaml",
+                "text": "kit_schema_version: 2\nprofile: generic\npublication: github\nhygiene:\n  doc_lifecycle: warn\n  review_budgets:\n    governance: 180\n    reference: 365\n    workflow: 270\n"
+              }
+            },
+            {
+              "run": [
+                "agentic-kit",
+                "transfer",
+                "command-composition-check",
+                "--command",
+                "agentic-kit release-prep",
+                "--json"
+              ],
+              "expect": {
+                "returncode": 0,
+                "json": {
+                  "result_status": "PASS"
+                }
+              }
+            },
+            {
+              "run": [
+                "agentic-kit",
+                "transfer",
+                "command-reference-check",
+                "--json"
+              ],
+              "expect": {
+                "returncode": 0,
+                "json": {
+                  "result_status": "PASS",
+                  "result.source": "installed_package"
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "kind": "external_findings_catalog",

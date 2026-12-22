@@ -3,6 +3,13 @@ purpose: Machine-checkable documentation coverage matrix for public commands, go
   concepts, user workflows, and project-state files. This file prevents implemented
   capabilities from becoming invisible in the documentation set.
 rules:
+- id: external-release-command-reference
+  description: The release scan validates external command manifests and reports unverifiable commands separately from invalid ones.
+  documents:
+  - path: docs/reference/HUMAN_WORKFLOW_COMMANDS.md
+    terms: ["KIT-GF-121", "command-composition-check", "installed package", "unverified"]
+  - path: docs/TEST_GATES.md
+    terms: ["KIT-GF-121", "A2", "tests/test_release_external_workspace.py", "Journey J6"]
 - id: generated-project-operating-layer-and-ci
   description: Fresh init projects carry the external operating layer and generated CI follows the project type.
   documents:

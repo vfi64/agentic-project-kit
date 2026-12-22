@@ -273,6 +273,15 @@ with `check_id` `KIT-CHK-RELEASE-CONTENT-AT-PR` and lists the failing scan steps
 branches of a release run whose A2 passed, the step is a no-op. The release-only steps
 and their reasons are listed under `release_path` in `reference/check-producers.json`.
 
+In an external project, `command-composition-check` loads the command manifest
+through the workspace reference path or uses the installed package when the
+workspace has no local copy (KIT-GF-121). A malformed or stale reference
+blocks the check with a reference diagnosis. Commands depending on missing
+evidence are reported as unverified. A valid reference still rejects unknown
+commands. The standard error scan runs the external-aware reference check;
+an existing workspace projection must be current, while a project without
+a projection verifies the installed manifest against the active CLI.
+
 With `release.changelog_summary: curated` the Unreleased bullets are the release summary,
 for the Kit's own release as for a workspace (K8). A PR whose release-note category is
 Added, Changed, Fixed or Breaking must therefore add or reword at least one Unreleased

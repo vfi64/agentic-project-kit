@@ -454,12 +454,30 @@ def command_reference_check(
     if is_partial_external_workspace(Path(".")):
         check_result = {"ok": False, "returncode": 2, "stdout": "", "stderr": "workspace-bootstrap-required: config.yaml missing; review workspace init --recover-partial."}
     elif is_external_manifest_workspace(Path(".")):
-        # KIT-GF-083: an external workspace has no Kit test suite; compare the workspace reference
-        # files with the installed Kit's rendering instead of running the Kit's own pytest file.
-        check_result = _refresh_command_reference_files(Path(".").resolve(), write=False)
-        stale = json.loads(check_result["stdout"]).get("changed_files", []) if check_result["ok"] else []
-        if stale:
-            check_result = {**check_result, "ok": False, "returncode": 1, "stale_files": stale}
+        # External workspaces can use the installed manifest without a local projection.
+        from agentic_project_kit.command_manifest import load_current_manifest
+        from agentic_project_kit.workspace import load_workspace
+
+        root = Path(".").resolve()
+        workspace = load_workspace(root)
+        has_projection = any(workspace.reference_file(name).exists() for name in (
+            "agentic-kit-commands.json", "AGENTIC_KIT_COMMANDS.md",
+        ))
+        if has_projection:
+            check_result = _refresh_command_reference_files(root, write=False)
+            stale = json.loads(check_result["stdout"]).get("changed_files", []) if check_result["ok"] else []
+            if stale:
+                check_result = {**check_result, "ok": False, "returncode": 1, "stale_files": stale}
+        else:
+            try:
+                manifest = load_current_manifest(root)
+            except (OSError, ValueError, TypeError) as exc:
+                check_result = {"ok": False, "returncode": 1, "stdout": "", "stderr": str(exc)}
+            else:
+                check_result = {
+                    "ok": True, "returncode": 0, "source": "installed_package",
+                    "manifest_sha": manifest["meta"]["manifest_sha"], "stdout": "", "stderr": "",
+                }
     else:
         python = default_python(Path("."))
         check_result = _run_transfer_subprocess(

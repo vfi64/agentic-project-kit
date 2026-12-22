@@ -703,6 +703,29 @@ def load_manifest(
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+class StaleCommandReferenceError(ValueError):
+    """The reference is intact but differs from the active command registry."""
+
+
+def load_current_manifest(root: Path) -> dict[str, Any]:
+    """Resolve the authoritative reference and distinguish malformed data from drift."""
+    data = load_manifest(root, allow_package_fallback=not _is_source_checkout(root))
+    if not isinstance(data, dict):
+        raise ValueError("The command reference must be an object.")
+    commands = data.get("commands")
+    if not isinstance(commands, list) or not commands or any(
+        not isinstance(item, dict) or not isinstance(item.get("qualified_name"), str)
+        or not item["qualified_name"].strip() for item in commands
+    ):
+        raise ValueError("The command reference has missing or invalid command records.")
+    meta = data.get("meta")
+    if not isinstance(meta, dict) or meta.get("manifest_sha") != manifest_identity(data):
+        raise ValueError("The command reference identity does not match its content.")
+    if data != build_current_reference():
+        raise StaleCommandReferenceError("The command reference differs from the active Kit command registry.")
+    return data
+
+
 def _is_source_checkout(root: Path) -> bool:
     return (root / "src" / "agentic_project_kit").is_dir()
 

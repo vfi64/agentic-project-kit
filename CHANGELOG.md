@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Fixed: External release preflight recognizes valid Kit commands from its installed manifest when no workspace reference is projected, and distinguishes manifest failures from unknown commands (KIT-GF-121).
+
 - Fixed: PR branch-diff evidence treats Git's normal exit code 1 as a successful comparison with changes; invalid refs and other comparison errors remain blocking (KIT-FS-04).
 
 - Fixed: Staging checks resolve symlinked repository roots before comparing selected paths with the Git index.
