@@ -2139,3 +2139,6 @@ documents:
     owner: maintainers
     status: active
     summary: External release A2 manifest resolution regression
+  - path: docs/reports/release/release-run-1.4.2.json
+    class: evidence/log
+    owner: maintainers

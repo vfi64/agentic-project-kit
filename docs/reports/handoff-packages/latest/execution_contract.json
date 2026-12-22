@@ -332,14 +332,14 @@
       "release_publish_core must not remain able to execute removed ./ns release routes after the ns entrypoint removal."
     ],
     "repo": {
-      "branch": "docs/post-pr2866-handoff-refresh",
+      "branch": "codex/release-1.4.2-evidence",
       "dirty_paths": [],
       "full_name": "vfi64/agentic-project-kit",
-      "head": "b400b4ca20bf29020a5ca650248643549e5e4aa9",
-      "head_matches_origin_main": true,
+      "head": "cc8b7f1d87b108834161ff9b128a6b6a1e0c261a",
+      "head_matches_origin_main": false,
       "local_path": "cd /path/to/",
-      "origin_main": "b400b4ca20bf29020a5ca650248643549e5e4aa9",
-      "worktree_clean": false
+      "origin_main": "59c3ce3056be6b14d141ee0e3fe7ee9cd2261d4b",
+      "worktree_clean": true
     },
     "scope": "current-continuation-state"
   },
@@ -519,14 +519,14 @@
   },
   "kind": "successor_execution_contract",
   "repo": {
-    "branch": "docs/post-pr2866-handoff-refresh",
+    "branch": "codex/release-1.4.2-evidence",
     "dirty_paths": [],
     "full_name": "vfi64/agentic-project-kit",
-    "head": "b400b4ca20bf29020a5ca650248643549e5e4aa9",
-    "head_matches_origin_main": true,
+    "head": "cc8b7f1d87b108834161ff9b128a6b6a1e0c261a",
+    "head_matches_origin_main": false,
     "local_path": "cd /path/to/",
-    "origin_main": "b400b4ca20bf29020a5ca650248643549e5e4aa9",
-    "worktree_clean": false
+    "origin_main": "59c3ce3056be6b14d141ee0e3fe7ee9cd2261d4b",
+    "worktree_clean": true
   },
   "rules": [
     {
