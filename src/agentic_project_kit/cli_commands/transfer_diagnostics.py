@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from agentic_project_kit.cli_executable import default_agentic_kit
+from agentic_project_kit.command_manifest import StaleCommandReferenceError, load_current_manifest
 from agentic_project_kit.release_range import ReleaseRange, local_release_tags, resolve as resolve_release_range
 
 # ruff: noqa: F403,F405
@@ -19,16 +20,6 @@ def _normalize_agentic_command_for_reference(command: str) -> str:
     else:
         return " ".join(parts)
     return " ".join(parts)
-
-def _load_command_reference_names(root: Path) -> set[str]:
-    reference_path = root / "docs/reference/agentic-kit-commands.json"
-    payload = json.loads(reference_path.read_text(encoding="utf-8"))
-    commands = payload.get("commands", [])
-    names: set[str] = set()
-    for item in commands:
-        if isinstance(item, dict) and isinstance(item.get("qualified_name"), str):
-            names.add(str(item["qualified_name"]))
-    return names
 
 def _git_aware_scan_files(root: Path, scan_root: Path) -> list[Path]:
     if not scan_root.exists():
@@ -169,27 +160,35 @@ def command_composition_check_command(
         else:
             missing_test_paths.append(rel)
 
-    reference_missing = False
+    reference_blocker = ""
+    reference_detail = ""
     valid_commands: list[str] = []
     invalid_commands: list[str] = []
-    try:
-        reference_names = _load_command_reference_names(project_root)
-    except (OSError, json.JSONDecodeError, ValueError):
-        reference_names = set()
-        reference_missing = bool(commands)
-
-    for command in commands or []:
-        normalized = _normalize_agentic_command_for_reference(command)
-        if normalized and normalized in reference_names:
-            valid_commands.append(command)
+    if commands:
+        try:
+            reference_names = {item["qualified_name"] for item in load_current_manifest(project_root)["commands"]}
+        except StaleCommandReferenceError as exc:
+            reference_blocker, reference_detail = "command_reference_stale", str(exc)
+        except (json.JSONDecodeError, UnicodeError, ValueError, TypeError) as exc:
+            reference_blocker, reference_detail = "command_reference_invalid", str(exc)
+        except OSError as exc:
+            reference_blocker, reference_detail = "command_reference_unavailable", str(exc)
         else:
-            invalid_commands.append(command)
+            for command in commands:
+                try:
+                    normalized = _normalize_agentic_command_for_reference(command)
+                except ValueError:
+                    normalized = ""
+                if normalized in reference_names:
+                    valid_commands.append(command)
+                else:
+                    invalid_commands.append(command)
 
     blockers: list[str] = []
     if missing_test_paths:
         blockers.append("missing_test_paths")
-    if reference_missing:
-        blockers.append("command_reference_unavailable")
+    if reference_blocker:
+        blockers.append(reference_blocker)
     if invalid_commands:
         blockers.append("invalid_agentic_kit_commands")
     if avoidable_low_level_sequences:
@@ -201,6 +200,8 @@ def command_composition_check_command(
         if result_status == "PASS"
         else "Fix missing test paths or invalid agentic-kit command names before running the composed block."
     )
+    if reference_blocker:
+        next_action = "Restore a current command reference before checking command names."
     payload = {
         "schema_version": 1,
         "kind": "transfer_command_composition_check_result",
@@ -215,7 +216,9 @@ def command_composition_check_command(
         "commands": {
             "valid": valid_commands,
             "invalid": invalid_commands,
+            "unverified": list(commands or []) if reference_blocker else [],
         },
+        "reference_detail": reference_detail,
         "avoidable_low_level_sequences": avoidable_low_level_sequences,
         "next_action": next_action,
     }
@@ -640,7 +643,7 @@ def standard_error_scan_command(
     ]:
         command_check.extend(["--command", command])
     step("command-composition-check", command_check)
-    self_hosting_step("command-reference-check", [kit_executable, "transfer", "command-reference-check", "--json"])
+    step("command-reference-check", [kit_executable, "transfer", "command-reference-check", "--json"])
     step("patch-cycle-status", [kit_executable, "transfer", "patch-cycle-status", "--include-ci", "--json"], allowed_returncodes={0, 2})
 
     if before_release:

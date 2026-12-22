@@ -4,7 +4,6 @@ retest of `release ready --version 0.1.1`)."""
 
 from __future__ import annotations
 
-from agentic_project_kit.cli_executable import default_agentic_kit
 
 from collections.abc import Sequence
 import json
@@ -15,7 +14,8 @@ import pytest
 from typer.testing import CliRunner
 
 from agentic_project_kit.cli import app
-from agentic_project_kit.cli_commands import human_workflows
+from agentic_project_kit.cli_commands import human_workflows, transfer_diagnostics
+from agentic_project_kit.command_manifest import build_current_reference, manifest_identity, render_json
 from agentic_project_kit.doc_lifecycle import DocLifecycleFinding
 from agentic_project_kit.release import CommandResult
 from agentic_project_kit.release_prepare import prepare_release_state
@@ -202,13 +202,72 @@ def test_release_prep_external_zenodo_policy_needs_citation(tmp_path: Path):
     assert "Zenodo DOI verification pending for v0.1.1." in (tmp_path / "CHANGELOG.md").read_text(encoding="utf-8")
 
 
+def _composition(root: Path, command: str = "agentic-kit release-prep"):
+    response = CliRunner().invoke(
+        app, ["transfer", "command-composition-check", "--root", str(root),
+              "--command", command, "--json"]
+    )
+    return response, json.loads(response.stdout)
+
+
+def test_composition_loads_packaged_manifest_for_external_workspace(tmp_path: Path):
+    _external(tmp_path, publication="github")
+    response, payload = _composition(tmp_path)
+    assert response.exit_code == 0, response.output
+    assert payload["commands"]["valid"] == ["agentic-kit release-prep"]
+
+
+def test_composition_missing_package_does_not_invent_invalid_commands(monkeypatch, tmp_path: Path):
+    from agentic_project_kit import command_manifest
+
+    _external(tmp_path)
+    def unavailable():
+        raise FileNotFoundError("test package manifest absent")
+    monkeypatch.setattr(command_manifest, "load_packaged_manifest", unavailable)
+    response, payload = _composition(tmp_path)
+    assert response.exit_code == 2, response.output
+    assert payload["blockers"] == ["command_reference_unavailable"]
+    assert payload["commands"]["invalid"] == []
+
+
+@pytest.mark.parametrize(("projection", "blocker"), [
+    ("corrupt", "command_reference_invalid"),
+    ("stale", "command_reference_stale"),
+    ("current", "invalid_agentic_kit_commands"),
+])
+def test_composition_distinguishes_workspace_manifest_drift_from_invalid_command(tmp_path, projection, blocker):
+    _external(tmp_path)
+    config = tmp_path / ".agentic/config.yaml"
+    config.write_text(config.read_text(encoding="utf-8") + "paths:\n  reference_root: guides/kit\n", encoding="utf-8")
+    manifest = build_current_reference()
+    if projection == "stale":
+        manifest["commands"] = [c for c in manifest["commands"] if c["qualified_name"] != "agentic-kit release-prep"]
+        manifest["meta"]["manifest_sha"] = manifest_identity(manifest)
+    _write(tmp_path / "guides/kit/agentic-kit-commands.json", "{" if projection == "corrupt" else render_json(manifest))
+    command = "agentic-kit this-command-does-not-exist" if projection == "current" else "agentic-kit release-prep"
+    response, payload = _composition(tmp_path, command)
+    assert response.exit_code == 2, response.output
+    assert payload["blockers"] == [blocker]
+    assert payload["commands"]["invalid"] == ([command] if projection == "current" else [])
+    assert payload["commands"]["unverified"] == ([] if projection == "current" else [command])
+
+
+def test_composition_kit_checkout_requires_its_versioned_reference(tmp_path):
+    (tmp_path / "src/agentic_project_kit").mkdir(parents=True)
+    response, payload = _composition(tmp_path)
+    assert response.exit_code == 2, response.output
+    assert payload["blockers"] == ["command_reference_unavailable"]
+    _write(tmp_path / "docs/reference/agentic-kit-commands.json", render_json(build_current_reference()))
+    response, payload = _composition(tmp_path)
+    assert response.exit_code == 0, response.output
+    assert payload["commands"]["valid"] == ["agentic-kit release-prep"]
+
+
 # --- standard-error scan ------------------------------------------------------------------
 
 def test_standard_error_scan_skips_kit_self_hosting_checks_in_external_workspace(monkeypatch, tmp_path: Path):
     monkeypatch.chdir(tmp_path)
     _external(tmp_path)
-    (tmp_path / "docs/reference").mkdir(parents=True)
-    (tmp_path / "docs/reference/agentic-kit-commands.json").write_text('{"commands": []}\n', encoding="utf-8")
     _write_minimal_meta_preference_rules(tmp_path)
     calls: list[list[str]] = []
 
@@ -217,18 +276,26 @@ def test_standard_error_scan_skips_kit_self_hosting_checks_in_external_workspace
         return _completed(list(argv), stdout='{"result_status": "PASS"}\n')
 
     monkeypatch.setattr(subprocess, "run", fake_run)
+    actual_step = transfer_diagnostics._run_standard_error_scan_step
+
+    def execute_reference_steps(name, argv, **kwargs):
+        if name in {"command-composition-check", "command-reference-check"}:
+            result = CliRunner().invoke(app, argv[1:])
+            assert result.exit_code == 0, result.output
+            return {"name": name, "argv": argv, "ok": True, "returncode": 0, "stdout": result.stdout, "stderr": ""}
+        return actual_step(name, argv, **kwargs)
+
+    monkeypatch.setattr(transfer_diagnostics, "_run_standard_error_scan_step", execute_reference_steps)
     result = CliRunner().invoke(app, ["transfer", "standard-error-scan", "--root", str(tmp_path), "--json"])
+    assert result.exit_code == 0, result.output
     payload = json.loads(result.stdout)
     skipped = {step["name"] for step in payload["steps"] if step.get("skipped")}
-    assert skipped == {"command-reference-check", "docs-audit", "audit-doc-currency", "audit-planning-docs-consolidation"}
-    assert not any(
-        call[1:3] == ["transfer", "command-reference-check"]
-        or call[1:2] in (["docs-audit"], ["audit-doc-currency"])
-        for call in calls
-    )
-    composition = next(call for call in calls if call[:3] == [default_agentic_kit(Path.cwd()), "transfer",
-                                                              "command-composition-check"])
-    assert "--test-path" not in composition                     # the Kit's own release tests do not exist here
+    assert skipped == {"docs-audit", "audit-doc-currency", "audit-planning-docs-consolidation"}
+    composition = next(step for step in payload["steps"] if step["name"] == "command-composition-check")
+    assert "--test-path" not in composition["argv"]  # external projects do not have the Kit's own tests
+    assert len(json.loads(composition["stdout"])["commands"]["valid"]) == 6
+    reference = next(step for step in payload["steps"] if step["name"] == "command-reference-check")
+    assert json.loads(reference["stdout"])["result"]["source"] == "installed_package"
 
 
 def test_release_ready_external_doc_lifecycle_warn_mode_does_not_block(monkeypatch, tmp_path: Path):

@@ -2294,6 +2294,26 @@ Expected: PASS with the initial commit on main and no other local branch, whatev
 
 Expected result fields: `{"assertions": ["git branch --show-current in demo prints main after the run-local Git default branch was set to master."]}`.
 
+## KIT-GF-121
+
+Title: External release A2 treats valid commands as invalid when the workspace has no projected command reference
+
+Kit state: OPEN; fixed_in: not established.
+Evidence: docs/reports/greenfield/KIT-GF-121-external-release-command-reference.md
+
+Execution class: local (effects: none); machine contract: An external workspace with no reference projection verifies its installed manifest and accepts a valid release command.
+
+Preconditions: Disposable generic workspace with no local command reference and an installed Kit manifest.
+
+```text
+agentic-kit transfer command-composition-check --command 'agentic-kit release-prep' --json
+agentic-kit transfer command-reference-check --json
+```
+
+Expected: Both the composition check and the reference check pass using the installed manifest.
+
+Expected result fields: `{"result_status": "PASS"}`.
+
 ## KIT-GF-RULE-REGISTRY-BOOTSTRAP
 
 Title: rule-registry check hard-fails and report crashes in an external workspace without a mechanism inventory

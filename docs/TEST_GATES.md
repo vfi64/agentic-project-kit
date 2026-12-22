@@ -67,6 +67,13 @@ KIT-GF-117: `tests/test_g3_init_github_routes.py` requires the remote effects
 `push` and `release_publish` for `init` and `github-create`, none for `init`
 without `--github`, and `needs_consent` for `init --github`.
 
+KIT-GF-121 guards the command reference used by the first-release A2 scan.
+`tests/test_release_external_workspace.py` exercises the external scan with
+the real composition and reference commands. Cases cover the packaged
+manifest, a workspace-specific reference path, missing and corrupt data,
+drift, self-hosting and unknown commands. Journey J6 covers the first-release
+orchestrator using an installed wheel and a local Git origin.
+
 KIT-GF-118: `tests/test_release_first_release.py` requires the first release
 without a previous `v*` tag: release notes from the root commit that list
 commits without a PR number as direct commits, only in the first release (a

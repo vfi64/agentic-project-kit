@@ -924,18 +924,9 @@ def test_command_composition_check_blocks_missing_test_paths(tmp_path: Path):
 def test_command_composition_check_blocks_invalid_agentic_kit_command(tmp_path: Path):
     reference = tmp_path / "docs/reference/agentic-kit-commands.json"
     reference.parent.mkdir(parents=True)
-    reference.write_text(
-        json.dumps(
-            {
-                "commands": [
-                    {"qualified_name": "agentic-kit transfer command-reference-refresh"},
-                    {"qualified_name": "agentic-kit release-status"},
-                ]
-            }
-        )
-        + "\n",
-        encoding="utf-8",
-    )
+    from agentic_project_kit.command_manifest import build_current_reference, render_json
+
+    reference.write_text(render_json(build_current_reference()), encoding="utf-8")
 
     result = CliRunner().invoke(
         app,
@@ -965,10 +956,9 @@ def test_command_composition_check_accepts_existing_paths_and_known_commands(tmp
     existing.write_text("def test_ok():\n    assert True\n", encoding="utf-8")
     reference = tmp_path / "docs/reference/agentic-kit-commands.json"
     reference.parent.mkdir(parents=True)
-    reference.write_text(
-        json.dumps({"commands": [{"qualified_name": "agentic-kit transfer command-reference-refresh"}]}) + "\n",
-        encoding="utf-8",
-    )
+    from agentic_project_kit.command_manifest import build_current_reference, render_json
+
+    reference.write_text(render_json(build_current_reference()), encoding="utf-8")
 
     result = CliRunner().invoke(
         app,
