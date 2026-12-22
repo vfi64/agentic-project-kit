@@ -1,8 +1,8 @@
 <!-- agentic:generated operational-handoff-state begin -->
 ## Current Operational Handoff State
 
-Current verified main/admin HEAD is `b400b4ca20bf29020a5ca650248643549e5e4aa9` (`b400b4ca`), after `Record DOI for release 1.4.2 (#2866)`.
-Last substantive work state is `b400b4ca20bf29020a5ca650248643549e5e4aa9` (`b400b4ca`), after `Record DOI for release 1.4.2 (#2866)`.
+Current verified main/admin HEAD is `6bbed556c9ca259295b6923fd742f650fe1f921b` (`6bbed556`), after `Archive release 1.4.2 evidence (#2868)`.
+Last substantive work state is `6bbed556c9ca259295b6923fd742f650fe1f921b` (`6bbed556`), after `Archive release 1.4.2 evidence (#2868)`.
 
 PR #1257 hardened admin-refresh-pr and pr-complete recovery.
 PR #1255 added generated operational handoff block replacement.

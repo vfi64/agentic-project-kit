@@ -87,6 +87,6 @@ Command reference contract:
 source_hashes:
 - docs/reference/AGENTIC_KIT_COMMANDS.md: 7d9b9ade560328938bd9e57cf5af75f45cb0c457be49bae4abf88cc471a28f86
 - docs/reference/agentic-kit-commands.json: dea5f06ce58e3a18f99d7dcf195c6bd29038a82c881ab80cb97c54b0b71b4831
-## Operational documentation refresh state after PR #2866
+## Operational documentation refresh state after PR #2868
 
-Current administrative handoff refresh state is `b400b4ca` (`Record DOI for release 1.4.2 (#2866)`). Continue next only after this post-PR2866 refresh is committed and merged; the next substantive slice must be created from fresh main.
+Current administrative handoff refresh state is `6bbed556` (`Archive release 1.4.2 evidence (#2868)`). Continue next only after this post-PR2868 refresh is committed and merged; the next substantive slice must be created from fresh main.
