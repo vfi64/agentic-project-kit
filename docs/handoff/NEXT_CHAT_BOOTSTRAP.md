@@ -6,10 +6,10 @@ Do not start from chat memory. Read the Successor Handoff Package first.
 ## Current verified repository state
 
 - Repo: `vfi64/agentic-project-kit`
-- HEAD: `ecba7818ab6594983fbf66724298b0d3a010bdaa` (`ecba7818`)
-- Handoff freshness marker: `ecba7818`
-- Branch at generation: `docs/post-pr2864-handoff-refresh`
-- Worktree clean at generation: `False`
+- HEAD: `90a6c9e578d84cf7f5b0447d6aee82b41dfb6532` (`90a6c9e5`)
+- Handoff freshness marker: `90a6c9e5`
+- Branch at generation: `codex/release-1.4.2-doi`
+- Worktree clean at generation: `True`
 
 ## Successor handoff package
 
