@@ -1,12 +1,12 @@
 schema_version: 1
 current_head:
-  full: 93b824655cce4066ebc19d2afed1c256cd21c342
-  short: 93b82465
-  subject: Fix external release manifest validation (KIT-GF-121) (#2862)
+  full: ecba7818ab6594983fbf66724298b0d3a010bdaa
+  short: ecba7818
+  subject: Release 1.4.2 (#2864)
 last_substantive_work_state:
-  full: 93b824655cce4066ebc19d2afed1c256cd21c342
-  short: 93b82465
-  subject: Fix external release manifest validation (KIT-GF-121) (#2862)
+  full: ecba7818ab6594983fbf66724298b0d3a010bdaa
+  short: ecba7818
+  subject: Release 1.4.2 (#2864)
 administrative_context:
   - "PR #1257 hardened admin-refresh-pr and pr-complete recovery."
   - "PR #1255 added generated operational handoff block replacement."
