@@ -3,10 +3,10 @@
 ## Current State
 
 Current version: 1.4.2
-Current verified release: 1.4.1.
-Current release tag: v1.4.1.
+Current verified release: 1.4.2.
+Current release tag: v1.4.2.
 Zenodo concept DOI: `10.5281/zenodo.20101359`.
-Verified Zenodo version DOI: `10.5281/zenodo.24415051`.
+Verified Zenodo version DOI: `10.5281/zenodo.25545393`.
 Current verified main: `ecba7818` (`Release 1.4.2 (#2864)`).
 Latest substantive work: PR #2864 (`Release 1.4.2 (#2864)`).
 Latest administrative refresh-only descendant: post-PR2864 refresh is represented by this source-tree update; final refresh PR/merge identifiers are validated by the post-merge handoff status gate, not precomputed in STATUS.md.
