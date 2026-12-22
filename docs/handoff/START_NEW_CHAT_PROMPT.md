@@ -87,6 +87,6 @@ Command reference contract:
 source_hashes:
 - docs/reference/AGENTIC_KIT_COMMANDS.md: 7d9b9ade560328938bd9e57cf5af75f45cb0c457be49bae4abf88cc471a28f86
 - docs/reference/agentic-kit-commands.json: dea5f06ce58e3a18f99d7dcf195c6bd29038a82c881ab80cb97c54b0b71b4831
-## Operational documentation refresh state after PR #2862
+## Operational documentation refresh state after PR #2864
 
-Current administrative handoff refresh state is `93b82465` (`Fix external release manifest validation (KIT-GF-121) (#2862)`). Continue next only after this post-PR2862 refresh is committed and merged; the next substantive slice must be created from fresh main.
+Current administrative handoff refresh state is `ecba7818` (`Release 1.4.2 (#2864)`). Continue next only after this post-PR2864 refresh is committed and merged; the next substantive slice must be created from fresh main.

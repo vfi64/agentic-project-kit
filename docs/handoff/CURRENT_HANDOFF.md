@@ -1,8 +1,8 @@
 <!-- agentic:generated operational-handoff-state begin -->
 ## Current Operational Handoff State
 
-Current verified main/admin HEAD is `93b824655cce4066ebc19d2afed1c256cd21c342` (`93b82465`), after `Fix external release manifest validation (KIT-GF-121) (#2862)`.
-Last substantive work state is `93b824655cce4066ebc19d2afed1c256cd21c342` (`93b82465`), after `Fix external release manifest validation (KIT-GF-121) (#2862)`.
+Current verified main/admin HEAD is `ecba7818ab6594983fbf66724298b0d3a010bdaa` (`ecba7818`), after `Release 1.4.2 (#2864)`.
+Last substantive work state is `ecba7818ab6594983fbf66724298b0d3a010bdaa` (`ecba7818`), after `Release 1.4.2 (#2864)`.
 
 PR #1257 hardened admin-refresh-pr and pr-complete recovery.
 PR #1255 added generated operational handoff block replacement.
