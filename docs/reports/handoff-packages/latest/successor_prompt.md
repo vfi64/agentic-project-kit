@@ -39,7 +39,7 @@ Critical rule IDs:
 
 ## Current continuation state
 
-- branch: `docs/post-pr2870-handoff-refresh`
+- branch: `codex/release-1.4.3`
 - head_matches_origin_main: `True`
 - worktree_clean: `False`
 - open_tasks_source: `docs/planning/PROJECT_DIRECTION.yaml`
@@ -466,14 +466,14 @@ Wenn der Bootstrap grün ist:
     "release_publish_core must not remain able to execute removed ./ns release routes after the ns entrypoint removal."
   ],
   "repo": {
-    "branch": "docs/post-pr2870-handoff-refresh",
+    "branch": "codex/release-1.4.3",
     "full_name": "vfi64/agentic-project-kit",
-    "head": "f73b399304b0fcf09ef2e74a3c6b5417a93b8992",
+    "head": "876dd10b2ecb8e22068651f986e8b3f7569f95dc",
     "head_matches_origin_main": true,
-    "head_short": "f73b3993",
+    "head_short": "876dd10b",
     "local_path": "cd /path/to/",
-    "origin_main": "f73b399304b0fcf09ef2e74a3c6b5417a93b8992",
-    "origin_main_short": "f73b3993",
+    "origin_main": "876dd10b2ecb8e22068651f986e8b3f7569f95dc",
+    "origin_main_short": "876dd10b",
     "worktree_clean": false
   }
 }
@@ -499,7 +499,7 @@ Wenn der Bootstrap grün ist:
 3. Danach die nächste aktive Aufgabe aus `docs/planning/PROJECT_DIRECTION.yaml` oder dem externen Workspace-State bearbeiten.
 
 Command manifest entrypoint:
-- MANDATORY FIRST READ: docs/reference/agentic-kit-commands.json (manifest_sha: d7b0524c4bde). Every reply containing commands MUST start with: COMMAND_MANIFEST_ACK d7b0524c4bde. Consult `agentic-kit command-for` before proposing commands and choose the most specific available Kit workflow command.
+- MANDATORY FIRST READ: docs/reference/agentic-kit-commands.json (manifest_sha: cac24a032ad1). Every reply containing commands MUST start with: COMMAND_MANIFEST_ACK cac24a032ad1. Consult `agentic-kit command-for` before proposing commands and choose the most specific available Kit workflow command.
 - Before proposing ANY command run/consult `agentic-kit command-for` and choose the most specific available Kit workflow command.
 - raw git/gh commands with a mapped wrapper are rejected by instruction lint.
 
@@ -509,5 +509,5 @@ Command reference contract:
 - `must_not_reconstruct_commands_from_memory: true`.
 - Treat `source_hashes` as freshness evidence.
 source_hashes:
-- docs/reference/AGENTIC_KIT_COMMANDS.md: 7d9b9ade560328938bd9e57cf5af75f45cb0c457be49bae4abf88cc471a28f86
-- docs/reference/agentic-kit-commands.json: dea5f06ce58e3a18f99d7dcf195c6bd29038a82c881ab80cb97c54b0b71b4831
+- docs/reference/AGENTIC_KIT_COMMANDS.md: 60fe66af97647a013e0b78d07e8f9aa7fa26670ba3e48360355f07f4dfa307de
+- docs/reference/agentic-kit-commands.json: e09377096b319e9e25006a70a0beb86f744f833bd20cf4191cd31b0527a39d0d
