@@ -1,8 +1,8 @@
 <!-- agentic:generated operational-handoff-state begin -->
 ## Current Operational Handoff State
 
-Current verified main/admin HEAD is `6bbed556c9ca259295b6923fd742f650fe1f921b` (`6bbed556`), after `Archive release 1.4.2 evidence (#2868)`.
-Last substantive work state is `6bbed556c9ca259295b6923fd742f650fe1f921b` (`6bbed556`), after `Archive release 1.4.2 evidence (#2868)`.
+Current verified main/admin HEAD is `f73b399304b0fcf09ef2e74a3c6b5417a93b8992` (`f73b3993`), after `Fix doc-registry register for external workspace registries (#2870)`.
+Last substantive work state is `f73b399304b0fcf09ef2e74a3c6b5417a93b8992` (`f73b3993`), after `Fix doc-registry register for external workspace registries (#2870)`.
 
 PR #1257 hardened admin-refresh-pr and pr-complete recovery.
 PR #1255 added generated operational handoff block replacement.

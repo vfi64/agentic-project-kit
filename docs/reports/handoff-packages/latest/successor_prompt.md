@@ -39,7 +39,7 @@ Critical rule IDs:
 
 ## Current continuation state
 
-- branch: `docs/post-pr2868-handoff-refresh`
+- branch: `docs/post-pr2870-handoff-refresh`
 - head_matches_origin_main: `True`
 - worktree_clean: `False`
 - open_tasks_source: `docs/planning/PROJECT_DIRECTION.yaml`
@@ -466,14 +466,14 @@ Wenn der Bootstrap grün ist:
     "release_publish_core must not remain able to execute removed ./ns release routes after the ns entrypoint removal."
   ],
   "repo": {
-    "branch": "docs/post-pr2868-handoff-refresh",
+    "branch": "docs/post-pr2870-handoff-refresh",
     "full_name": "vfi64/agentic-project-kit",
-    "head": "6bbed556c9ca259295b6923fd742f650fe1f921b",
+    "head": "f73b399304b0fcf09ef2e74a3c6b5417a93b8992",
     "head_matches_origin_main": true,
-    "head_short": "6bbed556",
+    "head_short": "f73b3993",
     "local_path": "cd /path/to/",
-    "origin_main": "6bbed556c9ca259295b6923fd742f650fe1f921b",
-    "origin_main_short": "6bbed556",
+    "origin_main": "f73b399304b0fcf09ef2e74a3c6b5417a93b8992",
+    "origin_main_short": "f73b3993",
     "worktree_clean": false
   }
 }
