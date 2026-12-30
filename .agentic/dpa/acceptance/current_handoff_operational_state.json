@@ -1,33 +1,33 @@
 {
-  "accepted_at": "2026-12-30T20:34:50.283096+00:00",
+  "accepted_at": "2026-12-30T20:45:11.575953+00:00",
   "accepted_gate_result": "pass",
   "accepted_gate_set_id": "dpa-current-handoff-minimal-gate-set-v1",
   "accepted_lifecycle_outcome": "accepted",
-  "branch": "codex/release-1.4.3-doi",
+  "branch": "docs/post-pr2874-handoff-refresh",
   "claims": {
     "generated_outputs_manually_patched": false,
     "kit_conformance_claimed": false,
     "production_mutation_performed": false
   },
-  "contract_id": "DPA-CURRENT-HANDOFF-POST-RELEASE-DOI-CLOSEOUT-v1",
+  "contract_id": "DPA-CURRENT-HANDOFF-OPERATIONAL-STATE-v1",
   "kind": "dpa_acceptance_state",
   "renderer": {
-    "id": "agentic_project_kit.post_release_closeout",
+    "id": "agentic_project_kit.operational_handoff_projection",
     "semantic_version": "1"
   },
   "schema_version": 1,
   "source": {
-    "fingerprint": "e81b6ba1222eec3a50d361ee448b23ad88e9cbeb27f70660dd48ecc50503a5d6",
-    "path": "<agentic-kit-post-release-doi-closeout-inputs>"
+    "fingerprint": "e396548a51ba6ad18bcf9bf7efc461445b8c80b44bdc533ec7facc983bf076b4",
+    "path": ".agentic/operational_handoff_state.yaml"
   },
   "status": "accepted",
   "target": {
-    "complete_target_fingerprint": "1ec93e2206b00e4d5ae1d5855732f9c3817fe3de59456c16919d34efb6b43823",
+    "complete_target_fingerprint": "90f556cd1b0e07b1d4578a6bb3247e6a09112d83e1638743617a332fd161daa6",
     "path": "docs/handoff/CURRENT_HANDOFF.md",
-    "payload_fingerprint": "1ec93e2206b00e4d5ae1d5855732f9c3817fe3de59456c16919d34efb6b43823",
-    "pre_write_fingerprint": "612d511ba888268f9ed2b9c964d378bfad3b626a81ac9d5f2a774e688c047ad0"
+    "payload_fingerprint": "90f556cd1b0e07b1d4578a6bb3247e6a09112d83e1638743617a332fd161daa6",
+    "pre_write_fingerprint": "1ec93e2206b00e4d5ae1d5855732f9c3817fe3de59456c16919d34efb6b43823"
   },
-  "target_scope": "CURRENT_HANDOFF_POST_RELEASE_DOI_METADATA",
-  "validation_ref": "bbae86f4b86a9ef093737bf13b8d7f7409dc7bbe",
-  "writer_id": "WRT-CH-003"
+  "target_scope": "CURRENT_HANDOFF_OPERATIONAL_STATE_BLOCK",
+  "validation_ref": "fdb71d02748b224234f365b80495fac1871bace5",
+  "writer_id": "WRT-CH-001"
 }
