@@ -1,12 +1,12 @@
 schema_version: 1
 current_head:
-  full: fdb71d02748b224234f365b80495fac1871bace5
-  short: fdb71d02
-  subject: Record DOI for release 1.4.3 (#2874)
+  full: b0db768c121f0254a2a3114c3bb44c2b88deb338
+  short: b0db768c
+  subject: Archive release 1.4.3 evidence (#2876)
 last_substantive_work_state:
-  full: fdb71d02748b224234f365b80495fac1871bace5
-  short: fdb71d02
-  subject: Record DOI for release 1.4.3 (#2874)
+  full: b0db768c121f0254a2a3114c3bb44c2b88deb338
+  short: b0db768c
+  subject: Archive release 1.4.3 evidence (#2876)
 administrative_context:
   - "PR #1257 hardened admin-refresh-pr and pr-complete recovery."
   - "PR #1255 added generated operational handoff block replacement."

@@ -39,9 +39,9 @@ Critical rule IDs:
 
 ## Current continuation state
 
-- branch: `codex/release-1.4.3-evidence`
-- head_matches_origin_main: `False`
-- worktree_clean: `True`
+- branch: `docs/post-pr2876-handoff-refresh`
+- head_matches_origin_main: `True`
+- worktree_clean: `False`
 - open_tasks_source: `docs/planning/PROJECT_DIRECTION.yaml`
 - document_registry_source: `docs/DOCUMENTATION_REGISTRY.yaml`
 - Current state is volatile continuation data, not a durable rule source.
@@ -466,15 +466,15 @@ Wenn der Bootstrap grün ist:
     "release_publish_core must not remain able to execute removed ./ns release routes after the ns entrypoint removal."
   ],
   "repo": {
-    "branch": "codex/release-1.4.3-evidence",
+    "branch": "docs/post-pr2876-handoff-refresh",
     "full_name": "vfi64/agentic-project-kit",
-    "head": "5c6a14ca8d839966b9abe3d92cde27bf0e6973f6",
-    "head_matches_origin_main": false,
-    "head_short": "5c6a14ca",
+    "head": "b0db768c121f0254a2a3114c3bb44c2b88deb338",
+    "head_matches_origin_main": true,
+    "head_short": "b0db768c",
     "local_path": "cd /path/to/",
-    "origin_main": "65f205adf8567df21ce1d1ede1c76ed49953bea9",
-    "origin_main_short": "65f205ad",
-    "worktree_clean": true
+    "origin_main": "b0db768c121f0254a2a3114c3bb44c2b88deb338",
+    "origin_main_short": "b0db768c",
+    "worktree_clean": false
   }
 }
 ```

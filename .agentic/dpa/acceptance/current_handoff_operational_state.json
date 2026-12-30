@@ -1,9 +1,9 @@
 {
-  "accepted_at": "2026-12-30T20:45:11.575953+00:00",
+  "accepted_at": "2026-12-30T21:01:46.352827+00:00",
   "accepted_gate_result": "pass",
   "accepted_gate_set_id": "dpa-current-handoff-minimal-gate-set-v1",
   "accepted_lifecycle_outcome": "accepted",
-  "branch": "docs/post-pr2874-handoff-refresh",
+  "branch": "docs/post-pr2876-handoff-refresh",
   "claims": {
     "generated_outputs_manually_patched": false,
     "kit_conformance_claimed": false,
@@ -17,17 +17,17 @@
   },
   "schema_version": 1,
   "source": {
-    "fingerprint": "e396548a51ba6ad18bcf9bf7efc461445b8c80b44bdc533ec7facc983bf076b4",
+    "fingerprint": "41bccc5c02f096d63668db47a8545f1438a02a727d261807fe050b3ba1a114ab",
     "path": ".agentic/operational_handoff_state.yaml"
   },
   "status": "accepted",
   "target": {
-    "complete_target_fingerprint": "90f556cd1b0e07b1d4578a6bb3247e6a09112d83e1638743617a332fd161daa6",
+    "complete_target_fingerprint": "27131184a5c99ccd5823ed2235da69c306153fb662a3dd3422301b7b5f6f3d51",
     "path": "docs/handoff/CURRENT_HANDOFF.md",
-    "payload_fingerprint": "90f556cd1b0e07b1d4578a6bb3247e6a09112d83e1638743617a332fd161daa6",
-    "pre_write_fingerprint": "1ec93e2206b00e4d5ae1d5855732f9c3817fe3de59456c16919d34efb6b43823"
+    "payload_fingerprint": "27131184a5c99ccd5823ed2235da69c306153fb662a3dd3422301b7b5f6f3d51",
+    "pre_write_fingerprint": "90f556cd1b0e07b1d4578a6bb3247e6a09112d83e1638743617a332fd161daa6"
   },
   "target_scope": "CURRENT_HANDOFF_OPERATIONAL_STATE_BLOCK",
-  "validation_ref": "fdb71d02748b224234f365b80495fac1871bace5",
+  "validation_ref": "b0db768c121f0254a2a3114c3bb44c2b88deb338",
   "writer_id": "WRT-CH-001"
 }
