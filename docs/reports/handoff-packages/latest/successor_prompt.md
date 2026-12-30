@@ -40,8 +40,8 @@ Critical rule IDs:
 ## Current continuation state
 
 - branch: `codex/release-1.4.3`
-- head_matches_origin_main: `True`
-- worktree_clean: `False`
+- head_matches_origin_main: `False`
+- worktree_clean: `True`
 - open_tasks_source: `docs/planning/PROJECT_DIRECTION.yaml`
 - document_registry_source: `docs/DOCUMENTATION_REGISTRY.yaml`
 - Current state is volatile continuation data, not a durable rule source.
@@ -468,13 +468,13 @@ Wenn der Bootstrap grün ist:
   "repo": {
     "branch": "codex/release-1.4.3",
     "full_name": "vfi64/agentic-project-kit",
-    "head": "876dd10b2ecb8e22068651f986e8b3f7569f95dc",
-    "head_matches_origin_main": true,
-    "head_short": "876dd10b",
+    "head": "e685ed6f415b8ebc6e043c873286bf2cbf45595c",
+    "head_matches_origin_main": false,
+    "head_short": "e685ed6f",
     "local_path": "cd /path/to/",
     "origin_main": "876dd10b2ecb8e22068651f986e8b3f7569f95dc",
     "origin_main_short": "876dd10b",
-    "worktree_clean": false
+    "worktree_clean": true
   }
 }
 ```
