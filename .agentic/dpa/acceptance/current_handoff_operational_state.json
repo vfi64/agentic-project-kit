@@ -1,33 +1,33 @@
 {
-  "accepted_at": "2026-12-30T20:12:16.938968+00:00",
+  "accepted_at": "2026-12-30T20:26:53.422496+00:00",
   "accepted_gate_result": "pass",
   "accepted_gate_set_id": "dpa-current-handoff-minimal-gate-set-v1",
   "accepted_lifecycle_outcome": "accepted",
-  "branch": "codex/release-1.4.3",
+  "branch": "docs/post-pr2872-handoff-refresh",
   "claims": {
     "generated_outputs_manually_patched": false,
     "kit_conformance_claimed": false,
     "production_mutation_performed": false
   },
-  "contract_id": "DPA-CURRENT-HANDOFF-RELEASE-PREP-v1",
+  "contract_id": "DPA-CURRENT-HANDOFF-OPERATIONAL-STATE-v1",
   "kind": "dpa_acceptance_state",
   "renderer": {
-    "id": "agentic_project_kit.release_prepare",
+    "id": "agentic_project_kit.operational_handoff_projection",
     "semantic_version": "1"
   },
   "schema_version": 1,
   "source": {
-    "fingerprint": "6278dc8a398bbf255cf07027a0e396b6913dd0435375ac2260877fd0fc9e19db",
-    "path": "<agentic-kit-release-prep-inputs>"
+    "fingerprint": "4f605f280a99416a94dce5fdbf628134a1642bc0d11cc5e93c4eaf8e200fc7bb",
+    "path": ".agentic/operational_handoff_state.yaml"
   },
   "status": "accepted",
   "target": {
-    "complete_target_fingerprint": "0a09251b4541e05394e84e5f8406784b9caeca7ff093c7415ba4c3f373dd1e9b",
+    "complete_target_fingerprint": "612d511ba888268f9ed2b9c964d378bfad3b626a81ac9d5f2a774e688c047ad0",
     "path": "docs/handoff/CURRENT_HANDOFF.md",
-    "payload_fingerprint": "0a09251b4541e05394e84e5f8406784b9caeca7ff093c7415ba4c3f373dd1e9b",
-    "pre_write_fingerprint": "114cc83a0bd2ce79ee78f1a0f7a353901b381fe44a8e0b257d0f92b46d6c262a"
+    "payload_fingerprint": "612d511ba888268f9ed2b9c964d378bfad3b626a81ac9d5f2a774e688c047ad0",
+    "pre_write_fingerprint": "0a09251b4541e05394e84e5f8406784b9caeca7ff093c7415ba4c3f373dd1e9b"
   },
-  "target_scope": "CURRENT_HANDOFF_RELEASE_METADATA",
-  "validation_ref": "876dd10b2ecb8e22068651f986e8b3f7569f95dc",
-  "writer_id": "WRT-CH-002"
+  "target_scope": "CURRENT_HANDOFF_OPERATIONAL_STATE_BLOCK",
+  "validation_ref": "c4481b0c71e7320acd1ef1812bbba035e7d80c25",
+  "writer_id": "WRT-CH-001"
 }
