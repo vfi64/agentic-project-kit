@@ -58,7 +58,7 @@
         "blockers": [],
         "evidence": [
           {
-            "detail": "project.version=1.4.2",
+            "detail": "project.version=1.4.3",
             "evidence_type": "pyproject-value",
             "status": "verified"
           }
@@ -262,12 +262,14 @@
         "text": "In the historical B1 threshold window, five real Brownfield maintenance cycles reached the predeclared B1_EVALUABLE threshold while preserving the generalization boundary."
       },
       {
-        "blockers": [],
+        "blockers": [
+          "PyPI publication workflow evidence for this version is unverified."
+        ],
         "evidence": [
           {
-            "detail": "The PyPI publication workflow for version 1.4.2 completed successfully in the release run. Index visibility and installability are separate checks.",
+            "detail": "PyPI publication workflow evidence for this version is unverified.",
             "evidence_type": "release-pypi-workflow",
-            "status": "verified"
+            "status": "unverified"
           }
         ],
         "id": "current-release-pypi-workflow",
@@ -275,7 +277,7 @@
         "required": false,
         "scope": "historical-observation",
         "scope_note": "C3 proves successful workflow completion for the version in pyproject.toml; index visibility and installability need separate observations.",
-        "status": "verified",
+        "status": "unverified",
         "text": "The PyPI publication workflow for the current package version completed successfully in its release run (C3)."
       }
     ],
@@ -289,8 +291,8 @@
     "status": "PASS",
     "status_counts": {
       "planned": 0,
-      "unverified": 0,
-      "verified": 15
+      "unverified": 1,
+      "verified": 14
     }
   },
   "command_catalog": {
@@ -4931,7 +4933,7 @@
             "required": false
           },
           {
-            "default": "1.4.2",
+            "default": "1.4.3",
             "help": "",
             "name": "version",
             "opts": [
@@ -6982,7 +6984,7 @@
         "lifecycle_rank": 73,
         "params": [
           {
-            "default": "1.4.2",
+            "default": "1.4.3",
             "help": "",
             "name": "version",
             "opts": [
@@ -7993,7 +7995,7 @@
             "required": false
           },
           {
-            "default": "1.4.2",
+            "default": "1.4.3",
             "help": "",
             "name": "version",
             "opts": [
@@ -14989,7 +14991,7 @@
     ],
     "execution_authorized": false,
     "kind": "command_detail_projection",
-    "manifest_sha": "d7b0524c4bde",
+    "manifest_sha": "cac24a032ad1",
     "schema_version": 1
   },
   "explanation_projection": {
@@ -15050,18 +15052,16 @@
       "status": "planned"
     },
     "release": {
-      "date": "2026-12-22",
-      "entry_count": 5,
+      "date": "2026-12-30",
+      "entry_count": 3,
       "notes": [
-        "Fixed: External release preflight recognizes valid Kit commands from its installed manifest when no workspace reference is projected, and distinguishes manifest failures from unknown commands (KIT-GF-121).",
-        "Fixed: PR branch-diff evidence treats Git's normal exit code 1 as a successful comparison with changes; invalid refs and other comparison errors remain blocking (KIT-FS-04).",
-        "Fixed: Staging checks resolve symlinked repository roots before comparing selected paths with the Git index.",
-        "Fixed: Terminal log upload, both Remote-Next report commits, and Next-Turn evidence refuse foreign staged paths before changing the index or committing.",
-        "Fixed: Transfer commit, evidence commit-paths, evidence finalize-log, and agent stage-and-commit refuse foreign staged paths and leave the index intact."
+        "Zenodo DOI verification pending for v1.4.3.",
+        "Fixed: doc-registry register accepts the empty registry written by workspace init and applies the external registry contract in adopting workspaces, including classes declared in class_rules.",
+        "Fixed: doc-registry register adds an entry at the end of the documents list instead of the end of the file, so following sections such as canonical_facts stay intact, and it writes only text that matches the validated registry."
       ],
       "source": "CHANGELOG.md",
       "status": "recorded",
-      "version": "1.4.2"
+      "version": "1.4.3"
     },
     "safety_evidence": {
       "baseline": {
@@ -16194,7 +16194,7 @@
       "schema_version": 1,
       "sources": {
         "docs/reference/HUMAN_WORKFLOW_COMMANDS.md": "97761fe03539c978f0180e658daf4c2a2448003ff12ba86a3706b91aa77861be",
-        "docs/reference/agentic-kit-commands.json": "dea5f06ce58e3a18f99d7dcf195c6bd29038a82c881ab80cb97c54b0b71b4831",
+        "docs/reference/agentic-kit-commands.json": "e09377096b319e9e25006a70a0beb86f744f833bd20cf4191cd31b0527a39d0d",
         "docs/reports/offline_path_20261024/callbacks.json": "0f5c7f4ef41134cfaadb2099476ba423d370bd2c98dfaa064af383796ef0ca36",
         "docs/reports/offline_path_20261024/observation.json": "a3d3d20d98e05fee446ce1348846ea37c08b3c9e2e3a61008619f13853a483e8",
         "docs/reports/protection_mechanisms_20261023/reachability.json": "737b09201cfd7d6a987277ee921d7ac5f40e99ae2c05cfe72dbd1705ec85c5c4",
@@ -16230,7 +16230,7 @@
       "version": "0.2.0"
     },
     "kind": "bounded_history_projection",
-    "manifest_sha": "d7b0524c4bde",
+    "manifest_sha": "cac24a032ad1",
     "overhead": {
       "admin_refresh_prs": 83,
       "evidence_class": "historical classification",
@@ -16286,14 +16286,14 @@
     "current_verified_main": "See docs/STATUS.md",
     "former_product_name": "",
     "manifest_identity_verified": true,
-    "manifest_sha": "d7b0524c4bde",
+    "manifest_sha": "cac24a032ad1",
     "package_name": "agentic-project-kit",
-    "package_version": "1.4.2",
+    "package_version": "1.4.3",
     "product_name": "Agentic Project Kit",
     "projection_type": "pages-fallback",
     "release_tag": "v1.4.2",
     "repository_url": "https://github.com/vfi64/agentic-project-kit",
-    "reproduced_manifest_sha": "d7b0524c4bde",
+    "reproduced_manifest_sha": "cac24a032ad1",
     "requires_python": ">=3.10",
     "safety_counts": {
       "BOUNDED": 178,
@@ -16329,7 +16329,7 @@
     "current_release_tag": "v1.4.2",
     "current_verified_main": "See docs/STATUS.md",
     "current_verified_release": "1.4.2",
-    "current_version": "1.4.2",
+    "current_version": "1.4.3",
     "latest_substantive_work": "See docs/STATUS.md for current repository state.",
     "next_safe_step": "See docs/handoff/CURRENT_HANDOFF.md for current handoff guidance.",
     "version_doi": "10.5281/zenodo.25545393"
@@ -16360,7 +16360,7 @@
       ],
       "worktree_clean": "boolean"
     },
-    "manifest_sha": "d7b0524c4bde",
+    "manifest_sha": "cac24a032ad1",
     "routes": [
       {
         "command": "agentic-kit check",
