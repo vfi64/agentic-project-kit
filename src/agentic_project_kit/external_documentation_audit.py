@@ -55,6 +55,21 @@ def _registry(ws: Workspace) -> tuple[dict[str, Any], list[str]]:
     if not path.exists():
         return {}, []
     data = _mapping(path)
+    return data, _registry_entry_errors(ws, path, data)
+
+
+def external_registry_findings(root: Path, registry: dict[str, Any]) -> list[str]:
+    """Registry contract of an adopting workspace, shared by the audit and `doc-registry register`."""
+    ws = load_workspace(root, suppress_legacy_profile_warning=True)
+    try:
+        errors = _registry_entry_errors(ws, ws.doc_registry_path(), registry)
+        fact_errors, _ = canonical_fact_findings(root, registry)
+    except ValueError as exc:
+        return [str(exc)]
+    return [*errors, *fact_errors]
+
+
+def _registry_entry_errors(ws: Workspace, path: Path, data: dict[str, Any]) -> list[str]:
     if data.get("version", data.get("schema_version")) != 1:
         raise ValueError(f"{ws.path_text(path)}: registry version must be 1")
     documents = data.get("documents")
@@ -82,7 +97,7 @@ def _registry(ws: Workspace) -> tuple[dict[str, Any], list[str]]:
             if not file.is_file():
                 errors.append(f"registered document does not exist: {entry['path']}")
     errors.extend(validate_dpa_registry_contracts(ws.root, documents, registry_path=path))
-    return data, errors
+    return errors
 
 
 def _declared_documents(ws: Workspace, registry: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:

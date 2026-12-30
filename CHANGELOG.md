@@ -1,5 +1,8 @@
 ## Unreleased
 
+- Fixed: `doc-registry register` accepts the empty registry written by `workspace init` and applies the external registry contract in adopting workspaces, including classes declared in `class_rules`.
+- Fixed: `doc-registry register` adds an entry at the end of the documents list instead of the end of the file, so following sections such as `canonical_facts` stay intact, and it writes only text that matches the validated registry.
+
 ## v1.4.2 - 2026-12-22
 
 - Fixed: External release preflight recognizes valid Kit commands from its installed manifest when no workspace reference is projected, and distinguishes manifest failures from unknown commands (KIT-GF-121).
