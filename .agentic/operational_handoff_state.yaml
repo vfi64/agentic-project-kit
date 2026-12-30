@@ -1,12 +1,12 @@
 schema_version: 1
 current_head:
-  full: f73b399304b0fcf09ef2e74a3c6b5417a93b8992
-  short: f73b3993
-  subject: Fix doc-registry register for external workspace registries (#2870)
+  full: c4481b0c71e7320acd1ef1812bbba035e7d80c25
+  short: c4481b0c
+  subject: Release 1.4.3 (#2872)
 last_substantive_work_state:
-  full: f73b399304b0fcf09ef2e74a3c6b5417a93b8992
-  short: f73b3993
-  subject: Fix doc-registry register for external workspace registries (#2870)
+  full: c4481b0c71e7320acd1ef1812bbba035e7d80c25
+  short: c4481b0c
+  subject: Release 1.4.3 (#2872)
 administrative_context:
   - "PR #1257 hardened admin-refresh-pr and pr-complete recovery."
   - "PR #1255 added generated operational handoff block replacement."
