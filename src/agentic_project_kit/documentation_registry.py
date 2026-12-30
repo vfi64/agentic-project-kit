@@ -15,7 +15,9 @@ from agentic_project_kit.dpa_registry_contracts import (
     validate_dpa_registry_contracts,
 )
 from agentic_project_kit.documentation_facts import canonical_fact_findings
+from agentic_project_kit.documentation_registry_text import append_documentation_registry_entry_text
 from agentic_project_kit.workspace import LEGACY_DEFAULTS, load_workspace
+from agentic_project_kit.workspace_detection import is_external_manifest_workspace
 
 REGISTRY_PATH = Path(LEGACY_DEFAULTS.docs_root) / LEGACY_DEFAULTS.documentation_registry_file
 SCOPE_PATH = Path(LEGACY_DEFAULTS.docs_root) / "DOC_REGISTRY_SCOPE.yaml"
@@ -761,7 +763,14 @@ def register_documentation_registry_entry(
     }
 
     registry = load_documentation_registry(project_root)
-    existing_findings = documentation_registry_findings_for_data(project_root, registry)
+    allowed_classes = set(DOCUMENT_CLASSES)
+    findings_for = documentation_registry_findings_for_data
+    if is_external_manifest_workspace(project_root):
+        # Adopting workspaces follow their own registry contract, not the Kit's class inventory.
+        from agentic_project_kit.external_documentation_audit import external_registry_findings
+
+        findings_for = external_registry_findings
+    existing_findings = findings_for(project_root, registry)
     if existing_findings:
         return {
             **base_payload,
@@ -787,7 +796,8 @@ def register_documentation_registry_entry(
             "allowed_review_policies": sorted(REGISTER_REVIEW_POLICY_VALUES),
         }
 
-    allowed_classes = set(DOCUMENT_CLASSES)
+    if findings_for is not documentation_registry_findings_for_data:
+        allowed_classes |= set(registry.get("class_rules") or {})
     if normalized_class not in allowed_classes:
         return {
             **base_payload,
@@ -839,10 +849,7 @@ def register_documentation_registry_entry(
         entry["summary"] = " ".join(summary.split())
     candidate_documents.append(entry)
     candidate_registry["documents"] = candidate_documents
-    candidate_findings = documentation_registry_findings_for_data(
-        project_root,
-        candidate_registry,
-    )
+    candidate_findings = findings_for(project_root, candidate_registry)
     if candidate_findings:
         return {
             **base_payload,
@@ -866,13 +873,23 @@ def register_documentation_registry_entry(
         }
 
     original_registry_text = registry_path.read_text(encoding="utf-8")
-    candidate_registry_text = append_documentation_registry_entry_text(
-        original_registry_text,
-        path=normalized_path,
-        document_class=normalized_class,
-        owner=normalized_owner,
-        extra={key: value for key, value in entry.items() if key not in {"path", "class", "owner"}},
-    )
+    try:
+        candidate_registry_text = append_documentation_registry_entry_text(
+            original_registry_text,
+            path=normalized_path,
+            document_class=normalized_class,
+            owner=normalized_owner,
+            extra={key: value for key, value in entry.items() if key not in {"path", "class", "owner"}},
+        )
+        if yaml.safe_load(candidate_registry_text) != candidate_registry:
+            raise ValueError("the edited registry text would not match the validated registry")
+    except (ValueError, yaml.YAMLError) as exc:
+        return {
+            **base_payload,
+            "result_status": "FAIL",
+            "code": "FAIL_REGISTRY_LAYOUT",
+            "findings": [f"{workspace.path_text(registry_path)}: {exc}"],
+        }
     scope_decision_written = False
     try:
         registry_path.write_text(candidate_registry_text, encoding="utf-8")
@@ -913,42 +930,6 @@ def register_documentation_registry_entry(
         "written": True,
         "scope_decision_update": scope_decision_update,
     }
-
-
-def append_documentation_registry_entry_text(
-    registry_text: str,
-    *,
-    path: str,
-    document_class: str,
-    owner: str,
-    extra: dict[str, str] | None = None,
-) -> str:
-    """Append one document entry without reserializing the full YAML registry."""
-    if "\ndocuments:\n" not in f"\n{registry_text}":
-        raise ValueError("documentation registry is missing a top-level documents list")
-    item_indent = ""
-    lines = registry_text.splitlines()
-    for index, line in enumerate(lines):
-        if line.strip() != "documents:":
-            continue
-        for item_line in lines[index + 1 :]:
-            if item_line.strip().startswith("- "):
-                item_indent = item_line[: len(item_line) - len(item_line.lstrip())]
-                break
-        break
-    entry = yaml.safe_dump(
-        {
-            "path": path,
-            "class": document_class,
-            "owner": owner,
-            **(extra or {}),
-        },
-        sort_keys=False,
-        allow_unicode=True,
-    ).splitlines()
-    rendered_entry = f"{item_indent}- {entry[0]}\n"
-    rendered_entry += "".join(f"{item_indent}  {line}\n" for line in entry[1:])
-    return registry_text.rstrip("\n") + "\n" + rendered_entry
 
 
 def build_unregistered_document_candidates_report(

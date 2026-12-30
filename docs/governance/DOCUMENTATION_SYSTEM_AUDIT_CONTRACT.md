@@ -59,6 +59,7 @@ contracts instead:
   DPA contracts. Standard classes and workspace-declared `class_rules` are
   accepted; the complete Kit class-rule inventory is not required. Registered
   canonical facts retain blocking managed projections and advisory review paths.
+  `doc-registry register` validates external registries with this same contract.
 - Successor handoff contracts apply only with the transfer module enabled.
   An absent previous handoff is a legitimate fresh state. Existing handoff state
   and successor packages are validated with the existing contract validators;
