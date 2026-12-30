@@ -2142,3 +2142,6 @@ documents:
   - path: docs/reports/release/release-run-1.4.2.json
     class: evidence/log
     owner: maintainers
+  - path: docs/reports/release/release-run-1.4.3.json
+    class: evidence/log
+    owner: maintainers
